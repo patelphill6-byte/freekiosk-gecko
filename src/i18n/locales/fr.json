@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "Moteur du navigateur",
+      "hint": "Les fichiers locaux, les filtres d’URL, l’authentification HTTP de base et l’impression en mode kiosque utilisent Android WebView."
+    },
     "brightness": {
       "title": "Contrôle de luminosité",
       "appControl": "Contrôle de luminosité par l'application",

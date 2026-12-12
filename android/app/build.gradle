@@ -86,7 +86,8 @@ if (project.hasProperty('playstore') && project.hasProperty('cloudprovi')) {
     )
 }
 
-def enableSelfUpdate = !project.hasProperty('playstore')
+// Never install an upstream APK as a fork update.
+def enableSelfUpdate = false
 def enableAccessibilityService = !project.hasProperty('playstore') && !project.hasProperty('cloudprovi')
 // Camera-type foreground service for the remote camera behind another app: Play reviews that type.
 def enableCameraForegroundService = !project.hasProperty('playstore')
@@ -119,7 +120,7 @@ android {
         unitTests.returnDefaultValues = true
     }
     defaultConfig {
-        applicationId "com.freekiosk"
+        applicationId "com.freekiosk.gecko"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 57
@@ -272,6 +273,7 @@ android.sourceSets.main.assets.srcDir(thirdPartyNoticesDir)
 tasks.named('preBuild') { dependsOn(copyThirdPartyNotices) }
 
 dependencies {
+    implementation("org.mozilla.geckoview:geckoview:153.0.20260810162159")
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     implementation("androidx.mediarouter:mediarouter:1.8.1")

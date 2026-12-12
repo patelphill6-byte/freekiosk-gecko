@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "Browserengine",
+      "hint": "Lokale bestanden, URL-filters, HTTP-basisauthenticatie en kioskafdrukken gebruiken Android WebView."
+    },
     "brightness": {
       "title": "Helderheidsbeheer",
       "appControl": "Helderheidsbeheer door de app",

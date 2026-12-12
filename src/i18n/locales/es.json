@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "Motor del navegador",
+      "hint": "Los archivos locales, los filtros de URL, la autenticación básica HTTP y la impresión de quiosco usan Android WebView."
+    },
     "brightness": {
       "title": "Control de brillo",
       "appControl": "Control de brillo por la app",

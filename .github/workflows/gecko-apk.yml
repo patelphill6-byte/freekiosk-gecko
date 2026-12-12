@@ -1,0 +1,64 @@
+name: FreeKiosk Gecko APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [geckoview]
+  pull_request:
+    branches: [geckoview]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gecko-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test -- --runInBand --silent
+      - name: Install Android toolchain
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+      - name: Assemble self-contained ARM test APK
+        working-directory: android
+        run: |
+          cp gradle.properties.template gradle.properties
+          sed -i 's/^newArchEnabled=false$/newArchEnabled=true/' gradle.properties
+          ./gradlew --no-daemon :app:assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+      - name: Verify package identity, SDK, signing and bundled JavaScript
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          "$tools/aapt" dump badging "$apk" > apk-info.txt
+          grep -F "package: name='com.freekiosk.gecko'" apk-info.txt
+          grep -F "sdkVersion:'26'" apk-info.txt
+          "$tools/apksigner" verify --print-certs "$apk"
+          unzip -Z1 "$apk" > apk-files.txt
+          grep -Fx 'assets/index.android.bundle' apk-files.txt
+          grep -Fx 'lib/arm64-v8a/libxul.so' apk-files.txt
+          grep -Fx 'lib/armeabi-v7a/libxul.so' apk-files.txt
+          cp "$apk" FreeKiosk-Gecko-ARM-test.apk
+          sha256sum FreeKiosk-Gecko-ARM-test.apk > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FreeKiosk-Gecko-ARM-test
+          path: |
+            FreeKiosk-Gecko-ARM-test.apk
+            SHA256SUMS
+            GECKO-FORK.md
+          if-no-files-found: error

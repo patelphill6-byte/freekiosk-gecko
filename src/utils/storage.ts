@@ -176,6 +176,7 @@ export const KEYS = {
   WEBVIEW_ZOOM_LEVEL: '@kiosk_webview_zoom_level',
   // WebView Zoom Mode ('standard' = CSS zoom | 'fit' = viewport reflow, #188)
   WEBVIEW_ZOOM_MODE: '@kiosk_webview_zoom_mode',
+  BROWSER_ENGINE: '@kiosk_browser_engine',
   // Disable User Zoom (pinch-to-zoom)
   DISABLE_USER_ZOOM: '@kiosk_disable_user_zoom',
   // Custom User Agent
@@ -746,6 +747,7 @@ export const StorageService = {
         // WebView Zoom Level
         KEYS.WEBVIEW_ZOOM_LEVEL,
         KEYS.WEBVIEW_ZOOM_MODE,
+        KEYS.BROWSER_ENGINE,
         // Custom User Agent
         KEYS.CUSTOM_USER_AGENT,
         // MQTT

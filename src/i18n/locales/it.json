@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "Motore del browser",
+      "hint": "I file locali, i filtri URL, l’autenticazione di base HTTP e la stampa in modalità chiosco usano Android WebView."
+    },
     "brightness": {
       "title": "Controllo della luminosità",
       "appControl": "Controllo luminosità da parte dell'app",

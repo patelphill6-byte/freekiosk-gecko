@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "ブラウザーエンジン",
+      "hint": "ローカルファイル、URL フィルター、HTTP 基本認証、キオスク印刷では Android WebView を使用します。"
+    },
     "brightness": {
       "title": "明るさの調整",
       "appControl": "アプリで明るさを制御",

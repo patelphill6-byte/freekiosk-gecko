@@ -9,6 +9,8 @@ const mockIsEnrolled = jest.fn();
 const mockIsDismissed = jest.fn();
 const mockDismiss = jest.fn(() => Promise.resolve());
 
+jest.mock('../src/config/features', () => ({ CLOUD_ENABLED: true }));
+
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }));

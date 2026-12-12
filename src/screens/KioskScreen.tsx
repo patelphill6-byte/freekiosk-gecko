@@ -5,6 +5,7 @@ import RNBrightness from '../utils/BrightnessModule';
 import { rampBrightness, cancelBrightnessRamp } from '../utils/brightnessRamp';
 import { useIsFocused, useFocusEffect } from '@react-navigation/native';
 import WebViewComponent, { WebViewComponentRef } from '../components/WebViewComponent';
+import { parseBrowserEngine, type BrowserEngine } from '../utils/browserEngine';
 import { isNavGestureDirection, navAutoHideSeconds, nextTileIndex, NavGestureDirection } from '../utils/dashboardNavigation';
 import { WebView } from 'react-native-webview';
 import MediaPlayerComponent from '../components/MediaPlayerComponent';
@@ -257,6 +258,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
 
   // WebView reload key - increment to force reload
   const [webViewKey, setWebViewKey] = useState<number>(0);
+  const [browserEngine, setBrowserEngine] = useState<BrowserEngine>('gecko');
   // #198 — guard against a renderer crash-loop: track consecutive renderer-gone
   // remounts within a short window so a WebView that dies immediately on every
   // load doesn't get hammered into an infinite tight remount loop.
@@ -527,9 +529,13 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
   // the remount load the start URL, so the new page cannot read the old session.
   const handleResetSession = useCallback(async (): Promise<void> => {
     try {
-      await HttpServerModule?.clearWebViewSession?.();
+      await Promise.all([
+        HttpServerModule?.clearWebViewSession?.(),
+        NativeModules.GeckoStorage?.clearSession?.(),
+      ]);
     } catch (error) {
       console.error('[KioskScreen] Session reset: native clear failed:', error);
+      return;
     }
     // The HTTP cache is wiped on a background thread that the native call does not wait
     // for. A page requested during that window fails with ERR_CONTENT_LENGTH_MISMATCH.
@@ -1990,6 +1996,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
       // Batch load ALL settings in a single multiGet call (1 bridge crossing instead of 50+)
       const settings = await StorageService.getAllSettings();
       const K = StorageService.KEYS;
+      setBrowserEngine(parseBrowserEngine(settings.get(K.BROWSER_ENGINE)));
 
       // Helper to parse values from the batch map
       const str = (key: string): string | null => settings.get(key) ?? null;
@@ -3522,6 +3529,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
     [basicAuthUsername, basicAuthPassword],
   );
   const sharedWebViewProps = useMemo(() => ({
+    browserEngine,
     autoReload,
     hideErrorUrl,
     alwaysLoadFromNetwork,
@@ -3549,7 +3557,7 @@ const KioskScreen: React.FC<KioskScreenProps> = ({ navigation }) => {
     basicAuthCredential,
     onRenderProcessGone: handleWebViewRenderProcessGone,
     mediaGuard: pauseWebMediaWhenHidden,
-  }), [autoReload, hideErrorUrl, alwaysLoadFromNetwork, disableOverscroll, pullToRefresh, silentPrintWindowPrint,
+  }), [browserEngine, autoReload, hideErrorUrl, alwaysLoadFromNetwork, disableOverscroll, pullToRefresh, silentPrintWindowPrint,
     keyboardMode, onJsExecuted, webViewBackButtonEnabled, urlFilterEnabled, urlFilterMode,
     urlFilterList, urlFilterShowFeedback, pdfViewerEnabled, windowPrintEnabled, printPaperSize,
     silentPrintEnabled, escPosWidthDots, escPosCut, escPosFeedLines, printOrigins, zoomLevel, zoomMode,

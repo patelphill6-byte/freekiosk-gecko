@@ -80,7 +80,7 @@ describe('Android system strings', () => {
   });
 
   it('keeps the brand name and nothing else in English where it is not a name', () => {
-    expect(english.strings.app_name).toBe('FreeKiosk');
+    expect(english.strings.app_name).toBe('FreeKiosk Gecko');
     // 17 texts the issue lists: boot, accessibility, 3 per channel with a notification, etc.
     expect(Object.keys(english.strings).length + Object.keys(english.plurals).length).toBeGreaterThanOrEqual(17);
   });

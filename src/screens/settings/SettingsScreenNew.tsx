@@ -1,3 +1,4 @@
+import { getBrowserEngine, saveBrowserEngine, type BrowserEngine } from '../../utils/browserEngine';
 /**
  * FreeKiosk v1.2 - New Settings Screen
  * Material Design tabs with organized sections
@@ -258,6 +259,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
   // WebView Zoom Level
   const [zoomLevel, setZoomLevel] = useState<number>(100);
   const [zoomMode, setZoomMode] = useState<string>('standard');
+  const [browserEngine, setBrowserEngine] = useState<BrowserEngine>('gecko');
   const [disableUserZoom, setDisableUserZoom] = useState<boolean>(false);
   const [disableOverscroll, setDisableOverscroll] = useState<boolean>(false);
   const [pullToRefresh, setPullToRefresh] = useState<boolean>(false);
@@ -840,6 +842,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     setZoomLevel(savedZoomLevel);
     const savedZoomMode = await StorageService.getWebViewZoomMode();
     setZoomMode(savedZoomMode);
+    setBrowserEngine(await getBrowserEngine());
     const savedDisableUserZoom = await StorageService.getDisableUserZoom();
     setDisableUserZoom(savedDisableUserZoom);
     setDisableOverscroll(await StorageService.getDisableOverscroll());
@@ -1735,6 +1738,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     await StorageService.saveScreenOrientation(screenOrientation);
     await StorageService.saveWebViewZoomLevel(zoomLevel);
     await StorageService.saveWebViewZoomMode(zoomMode);
+    await saveBrowserEngine(browserEngine);
     await StorageService.saveDisableUserZoom(disableUserZoom);
     await StorageService.saveDisableOverscroll(disableOverscroll);
     await StorageService.savePullToRefresh(pullToRefresh);
@@ -2364,6 +2368,8 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
             onScreenOrientationChange={setScreenOrientation}
             zoomLevel={zoomLevel}
             onZoomLevelChange={setZoomLevel}
+            browserEngine={browserEngine}
+            onBrowserEngineChange={setBrowserEngine}
             zoomMode={zoomMode}
             onZoomModeChange={setZoomMode}
             disableUserZoom={disableUserZoom}

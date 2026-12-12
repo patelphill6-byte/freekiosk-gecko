@@ -18,6 +18,8 @@ import {
 const { HttpServerModule } = NativeModules;
 
 import UpdateModule from '../utils/UpdateModule';
+import GeckoBrowser from './GeckoBrowser';
+import { canUseGecko, type BrowserEngine } from '../utils/browserEngine';
 import Icon, { IconName } from './Icon';
 import RNFS from 'react-native-fs';
 import { WebView } from 'react-native-webview';
@@ -41,7 +43,8 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const CLOUD_URL = 'https://cloud.freekiosk.app';
 
-interface WebViewComponentProps {
+export interface WebViewComponentProps {
+  browserEngine?: BrowserEngine;
   url: string;
   autoReload: boolean;
   hideErrorUrl?: boolean; // Leave the failed URL out of the error screen (#217)
@@ -2276,4 +2279,17 @@ WebViewComponent.displayName = 'WebViewComponent';
 
 // Memoized so a dashboard tile kept loaded in the background (KioskScreen passes it stable
 // props) does not re-render on every KioskScreen update.
-export default React.memo(WebViewComponent);
+const KioskBrowser = forwardRef<WebViewComponentRef, WebViewComponentProps>((props, ref) => {
+  // Keep the original engine for features that rely on its security checks or native bridges.
+  const requiresSystemWebView = Boolean(
+    props.urlFilterMode || props.basicAuthCredential || props.pdfViewerEnabled ||
+    props.windowPrintEnabled || props.silentPrintEnabled || props.silentPrintWindowPrint,
+  );
+  if (Platform.OS === 'android' && props.browserEngine === 'gecko' &&
+      canUseGecko(props.url, requiresSystemWebView)) {
+    return <GeckoBrowser {...props} ref={ref} />;
+  }
+  return <WebViewComponent {...props} ref={ref} />;
+});
+
+export default React.memo(KioskBrowser);

@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "Silnik przeglądarki",
+      "hint": "Pliki lokalne, filtry adresów URL, podstawowe uwierzytelnianie HTTP i drukowanie w trybie kiosku używają Android WebView."
+    },
     "brightness": {
       "title": "Sterowanie jasnością",
       "appControl": "Sterowanie jasnością przez aplikację",

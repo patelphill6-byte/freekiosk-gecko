@@ -22,6 +22,7 @@ import type { MediaItem } from '../../../types/mediaPlayer';
 import { getMediaDisplayName } from '../../../types/mediaPlayer';
 import { MAX_SCREENSAVER_FADE_SECONDS } from '../../../utils/storage';
 import { useTranslation } from 'react-i18next';
+import type { BrowserEngine } from '../../../utils/browserEngine';
 
 interface DisplayTabProps {
   displayMode: 'webview' | 'external_app' | 'media_player';
@@ -78,6 +79,8 @@ interface DisplayTabProps {
   zoomLevel: number;
   onZoomLevelChange: (value: number) => void;
   zoomMode: string;
+  browserEngine: BrowserEngine;
+  onBrowserEngineChange: (engine: BrowserEngine) => void;
   onZoomModeChange: (value: string) => void;
   disableUserZoom: boolean;
   onDisableUserZoomChange: (value: boolean) => void;
@@ -195,6 +198,8 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
   zoomLevel,
   onZoomLevelChange,
   zoomMode,
+  browserEngine,
+  onBrowserEngineChange,
   onZoomModeChange,
   disableUserZoom,
   onDisableUserZoomChange,
@@ -981,6 +986,24 @@ const DisplayTab: React.FC<DisplayTabProps> = ({
         )}
       </SettingsSection>
       
+      {displayMode === 'webview' && Platform.OS === 'android' && (
+        <SettingsSection title={t('display.browserEngine.title', { defaultValue: 'Browser engine' })} icon="web">
+          <SettingsRadioGroup
+            options={[
+              { value: 'gecko', label: 'GeckoView (Firefox)' },
+              { value: 'webview', label: 'Android WebView' },
+            ]}
+            value={browserEngine}
+            onValueChange={(value) => onBrowserEngineChange(value === 'gecko' ? 'gecko' : 'webview')}
+          />
+          <SettingsInfoBox variant="info">
+            <Text style={styles.infoText}>{t('display.browserEngine.hint', {
+              defaultValue: 'Local files, URL filters, HTTP basic authentication and kiosk printing use Android WebView.',
+            })}</Text>
+          </SettingsInfoBox>
+        </SettingsSection>
+      )}
+
       {/* Web Page Zoom - Only in WebView mode */}
       {displayMode === 'webview' && (
         <SettingsSection title={t('display.zoom.title')} icon="magnify">

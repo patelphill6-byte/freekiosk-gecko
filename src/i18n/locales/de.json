@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "Browser-Engine",
+      "hint": "Lokale Dateien, URL-Filter, HTTP-Basisauthentifizierung und Kiosk-Druck verwenden Android WebView."
+    },
     "brightness": {
       "title": "Helligkeitssteuerung",
       "appControl": "Helligkeitssteuerung durch die App",

@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "Browser engine",
+      "hint": "Local files, URL filters, HTTP basic authentication and kiosk printing use Android WebView."
+    },
     "brightness": {
       "title": "Brightness Control",
       "appControl": "App Brightness Control",

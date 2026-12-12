@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "浏览器引擎",
+      "hint": "本地文件、网址过滤、HTTP 基本身份验证和自助终端打印使用 Android WebView。"
+    },
     "brightness": {
       "title": "亮度控制",
       "appControl": "应用亮度控制",

@@ -1,3 +1,5 @@
+> **Unofficial FreeKiosk Gecko fork:** see [build and Fire tablet testing](GECKO-FORK.md).
+
 <div align="center">
   <h1>FreeKiosk</h1>
   <p><strong>Free open-source kiosk mode for Android tablets</strong></p>

@@ -261,6 +261,10 @@
     }
   },
   "display": {
+    "browserEngine": {
+      "title": "Mecanismo do navegador",
+      "hint": "Arquivos locais, filtros de URL, autenticação básica HTTP e impressão em modo quiosque usam Android WebView."
+    },
     "brightness": {
       "title": "Controle de brilho",
       "appControl": "Controle de brilho pelo app",
