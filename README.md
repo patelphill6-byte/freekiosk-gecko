@@ -13,7 +13,7 @@ An unofficial, AI-assisted fork made to give an older Amazon Fire tablet a secon
 
 ## Tested on Fire HD 10
 
-Beta 5 ran smoothly on one Fire HD 10. Scrolling, the Dune catalog, audio and video playback, screen dimming, and the remapped volume buttons were tested in everyday use. Other Fire models have not been tested. The build targets Android 8 (API 26) or later on ARMv7 or ARM64; meeting those requirements does not guarantee that a tablet will run it well. If an older tablet stutters, try switching off **Keep tiles loaded**.
+Beta 5 ran smoothly on one Fire HD 10. Scrolling through a local media catalog, audio and video playback, screen dimming, and the remapped volume buttons were tested in everyday use. Web catalogs from media servers such as Plex or Jellyfin are possible dashboard pages; those two services were not tested separately. Other Fire models have not been tested. The build targets Android 8 (API 26) or later on ARMv7 or ARM64; meeting those requirements does not guarantee that a tablet will run it well. If an older tablet stutters, try switching off **Keep tiles loaded**.
 
 ## Release status and licensing
 
