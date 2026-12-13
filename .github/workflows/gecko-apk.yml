@@ -1,4 +1,4 @@
-name: FreeKiosk Gecko APK
+name: Check FreeKiosk Gecko build (no APK upload)
 
 on:
   workflow_dispatch:
@@ -54,13 +54,6 @@ jobs:
           grep -Fx 'assets/index.android.bundle' apk-files.txt
           grep -Fx 'lib/arm64-v8a/libxul.so' apk-files.txt
           grep -Fx 'lib/armeabi-v7a/libxul.so' apk-files.txt
-          cp "$apk" FreeKiosk-Gecko-ARM-test.apk
-          sha256sum FreeKiosk-Gecko-ARM-test.apk > SHA256SUMS
-      - uses: actions/upload-artifact@v4
-        with:
-          name: FreeKiosk-Gecko-ARM-test
-          path: |
-            FreeKiosk-Gecko-ARM-test.apk
-            SHA256SUMS
-            GECKO-FORK.md
-          if-no-files-found: error
+          grep -Fx 'assets/THIRD-PARTY-NOTICES.md' apk-files.txt
+          grep -Fx 'assets/LICENSE' apk-files.txt
+          unzip -p "$apk" assets/THIRD-PARTY-NOTICES.md | grep '162.0.20261204170453'

@@ -1,7 +1,6 @@
 <div align="center">
 
 # FreeKiosk Documentation
-
 **Free open-source kiosk mode for Android tablets**
 
 _Complete guides for deployment, automation, and integration_
@@ -15,6 +14,12 @@ _Complete guides for deployment, automation, and integration_
 
 </div>
 
+
+## Für den Gecko-Fork
+
+- [FreeKiosk Gecko: Home Assistant und Lautstärketasten](home-assistant-volume.md)
+- [FreeKiosk Gecko: Amazon-Fire-Kompatibilität](fire-compatibility.md)
+- [FreeKiosk Gecko: Lizenz- und Veröffentlichungsprüfung](release-license-review.md)
 
 ## What is FreeKiosk?
 

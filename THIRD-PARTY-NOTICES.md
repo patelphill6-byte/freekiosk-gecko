@@ -74,6 +74,32 @@ runtime classpath. 159 declare Apache-2.0, MIT, BSD or MIT-0; 9 declare none in 
 `auto-value-annotations` declares none in the POM we have; and 9 are the Google components below. None is GPL, LGPL,
 AGPL or MPL.
 
+## Additions in the FreeKiosk Gecko fork
+
+The original FreeKiosk MIT notice is preserved in [LICENSE](LICENSE). Historical dependency scans in
+the sections above describe the original build before GeckoView was added, not this fork's runtime.
+
+- **Mozilla GeckoView `162.0.20261204170453`** is obtained from
+  [Mozilla Maven](https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/162.0.20261204170453/).
+  GeckoView is covered by the [Mozilla Public License, version 2.0](https://www.mozilla.org/MPL/2.0/).
+  Mozilla's other component notices remain intact in the embedded engine's `about:license`
+  (`chrome/toolkit/content/global/license.html` in `assets/omni.ja`).
+  The fork calls GeckoView from separate code; it does not edit Mozilla's source files.
+  The Mozilla POM identifies [source revision `9fa68de01c402c443a7c85fd9b4d5f6ca3405a07`](https://hg.mozilla.org/releases/mozilla-release/rev/9fa68de01c402c443a7c85fd9b4d5f6ca3405a07).
+  Mozilla also publishes an [exact-version GeckoView sources JAR](https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/162.0.20261204170453/geckoview-162.0.20261204170453-sources.jar)
+  and its [Firefox 162.0 source archive](https://archive.mozilla.org/pub/firefox/releases/162.0/source/).
+  The JAR by itself does not contain all native Gecko source. Verify the complete, matching source
+  is accessible before distributing APKs. Do not remove Mozilla's notices.
+- **GeckoView runtime dependencies:** Kotlin standard library, AndroidX, AndroidX Media3, and SnakeYAML (Apache-2.0) are supplied
+  separately via Gradle; see the pinned Mozilla POM and corresponding dependency notices. GeckoView also
+  introduces Google Play services FIDO, a Google component, not covered by the MIT or MPL grants.
+  The existing upstream Google ML Kit dependencies remain present even though FreeKiosk Cloud is disabled.
+- **React Native Gradle Plugin 0.82.0** is modified by
+  `patches/@react-native+gradle-plugin+0.82.0.patch` (build tooling, not bundled in the APK).
+  [React Native MIT notice](licenses/React-Native-Gradle-Plugin-MIT.txt).
+- **Gradle Wrapper 9.6.0** ships as build tooling, not in the APK. Apache-2.0 license text is
+  included in the wrapper JAR at `META-INF/LICENSE`.
+
 ## Google components that are not open source
 
 The QR code scanner (`src/components/QrScannerModal.tsx`, used to enroll a device in FreeKiosk Cloud) is the
@@ -90,7 +116,8 @@ them:
 
 Anyone who redistributes FreeKiosk builds is bound by those terms for these libraries: [ML Kit terms](https://developers.google.com/ml-kit/terms),
 [Android SDK license](https://developer.android.com/studio/terms). They keep FreeKiosk out of stores that accept only open
-source dependencies.
+source dependencies. In this fork the list also includes `com.google.android.gms:play-services-fido`
+(version requested by GeckoView: 21.3.1), which is subject to Google terms.
 
 ## License texts
 
