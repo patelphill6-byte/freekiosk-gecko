@@ -6,7 +6,7 @@ An unofficial, AI-assisted fork made to give an older Amazon Fire tablet a secon
 
 ## What changed from FreeKiosk?
 
-- **GeckoView for dashboards.** The Fire build uses GeckoView `162.0.20261204170453`. Android WebView remains available and handles some paths, including local files and PDF/printing. Gecko and WebView do not share login sessions.
+- **GeckoView for dashboards.** On the tested Fire HD 10, switching from the older Android WebView to Gecko made it possible to scroll through Music Assistant lists where scrolling previously did not work properly. The Fire build uses GeckoView `162.0.20261204170453`. Android WebView remains available and handles some paths, including local files and PDF/printing. Gecko and WebView do not share login sessions.
 - **Volume buttons can control a speaker.** While the kiosk is visible, the physical buttons can send a local HTTP(S) webhook instead of adjusting tablet volume. Home Assistant can use it to control a supported speaker or receiver. The wiki includes a YAML example with placeholders.
 - **Separate installation.** Beta 5 uses `com.freekiosk.gecko.firetest`. It can sit alongside original FreeKiosk without replacing it or copying its settings.
 - **No Google Play Services or ML Kit.** QR setup and Gecko passkeys are disabled in this build. FreeKiosk Cloud and the upstream in-app updater are also disabled.
