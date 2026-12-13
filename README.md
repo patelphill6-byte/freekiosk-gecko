@@ -1,12 +1,16 @@
 # FreeKiosk Gecko for Fire tablets
 
-[Home Assistant setup](https://github.com/patelphill6-byte/freekiosk-gecko/wiki) · [Deutsch](https://github.com/patelphill6-byte/freekiosk-gecko/wiki/Deutsch) · [Original FreeKiosk](https://github.com/RushB-fr/freekiosk)
+[Download Beta 5](https://github.com/patelphill6-byte/freekiosk-gecko/releases/tag/v2.1.1-beta.5-fire-test) · [Home Assistant setup](https://github.com/patelphill6-byte/freekiosk-gecko/wiki) · [Deutsch](https://github.com/patelphill6-byte/freekiosk-gecko/wiki/Deutsch) · [Original FreeKiosk](https://github.com/RushB-fr/freekiosk)
 
 Some older Amazon Fire tablets (formerly Kindle Fire) are still useful as home dashboards, but LineageOS is not an option on every model. On tablets that have to stay on an older version of Fire OS, the available Android WebView can struggle with modern interfaces such as Fluvy and Music Assistant. This unofficial FreeKiosk fork bundles GeckoView so the dashboard can use a newer browser engine without replacing Fire OS. On the tested Fire HD 10, switching to Gecko fixed scrolling in Music Assistant. Fluvy helped motivate the fork but was not separately verified on this build.
 
 **Built with AI tools.** AI was used during development; this fork does not add any AI features to FreeKiosk.
 
 **This is an unmaintained hobby project for private home networks.** No support or security updates are promised. Do not use it as an internet-facing or security-critical kiosk.
+
+## Music Assistant won’t scroll on Fire HD 10?
+
+If Music Assistant’s lists do not scroll properly in the older Android WebView on your Fire HD 10, try the same dashboard tile with GeckoView. That fixed the scrolling issue on the device tested with this fork, without replacing Fire OS. See [Android WebView vs. GeckoView](#android-webview-vs-geckoview) for the trade-offs, or [download the Beta 5 APK](https://github.com/patelphill6-byte/freekiosk-gecko/releases/tag/v2.1.1-beta.5-fire-test).
 
 ## What changed from FreeKiosk?
 
@@ -31,6 +35,6 @@ Beta 5 ran smoothly on one Fire HD 10. Scrolling through a local media catalog, 
 
 ## Release status and licensing
 
-The Beta 5 source branch and APK are **not published here yet**. The default branch still contains the original code with this project overview. The regular Fire test used Mozilla’s original native libraries; separate experiments replacing those libraries are not part of that device test.
+**[Beta 5 is available as a pre-release](https://github.com/patelphill6-byte/freekiosk-gecko/releases/tag/v2.1.1-beta.5-fire-test).** Download the APK there or browse the [Beta 5 source](https://github.com/patelphill6-byte/freekiosk-gecko/tree/v2.1.1-beta.5-fire-test). The default branch still contains the original code with this project overview. The regular Fire test used Mozilla’s original native libraries; separate experiments replacing those libraries are not part of that device test.
 
 For upstream features and documentation, see [FreeKiosk](https://github.com/RushB-fr/freekiosk). The original [MIT license](LICENSE) and [third-party notices](THIRD-PARTY-NOTICES.md) remain in place. This fork is not affiliated with the FreeKiosk maintainers, Mozilla, or Amazon.
