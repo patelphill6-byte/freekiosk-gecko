@@ -1,17 +1,19 @@
-# Home Assistant: Lautstärketasten umbelegen
+# Home Assistant: Remap the volume buttons
 
-Die Tasten **Lauter** und **Leiser** können in FreeKiosk Gecko statt des Tablets z. B. einen WLAN-Lautsprecher oder AV-Receiver steuern. Die App sendet pro Tastendruck ein JSON-Objekt mit `{"direction":"up"}` oder `{"direction":"down"}` an einen frei einstellbaren Webhook. Hier wertet Home Assistant den Aufruf aus.
+[Deutsch](home-assistant-volume.de.md)
 
-## 1. Ziel in Home Assistant prüfen
+FreeKiosk Gecko can send the physical **Volume Up** and **Volume Down** buttons to a Wi-Fi speaker or AV receiver instead of changing the tablet volume. Each press sends a POST request with `{"direction":"up"}` or `{"direction":"down"}` to a webhook you choose. This guide uses Home Assistant to handle it.
 
-Unter **Entwicklerwerkzeuge → Zustände** die gewünschte `media_player`-Entität suchen. Sie muss bei eingeschaltetem Gerät ein numerisches Attribut `volume_level` liefern und die Aktion `media_player.volume_set` unterstützen. Bei mehreren Entitäten für dasselbe Gerät die wählen, die die **physische Lautstärke** ändert. Bei einem Audio Pro A26 kann das z. B. die LinkPlay-Entität sein. Zuerst bei niedriger Lautstärke testen.
+## 1. Check the target in Home Assistant
 
-## 2. Automation anlegen
+Go to **Developer Tools → States** and find the desired `media_player` entity. While the device is on, it must report a numeric `volume_level` attribute and support the `media_player.volume_set` action. If your device has several entities, choose the one that changes its **physical volume**. For an Audio Pro A26, that may be its LinkPlay entity. Start testing at low volume.
 
-**Einstellungen → Automatisierungen & Szenen → Automation erstellen → Neue Automation**, dann im Menü oben rechts **In YAML bearbeiten**. Den vorhandenen Inhalt durch den folgenden Block ersetzen. Zwei Werte ändern:
+## 2. Create the automation
 
-- **`webhook_id`**: Eine lange, zufällige ID erzeugen, etwa mit `openssl rand -hex 24`. Nicht den Platzhalter verwenden und die ID wie ein Passwort behandeln.
-- **`player`**: Die eigene `media_player`-Entität eintragen. `schritt: 0.03` bewegt den Regler um drei Prozentpunkte. Der Bereich bleibt bei 0–100 %.
+Go to **Settings → Automations & Scenes → Create automation → Create new automation**, then select **Edit in YAML** from the top-right menu. Replace the existing editor contents with the example below and change two values:
+
+- **`webhook_id`**: Generate a long, random ID, for example with `openssl rand -hex 24`. Never use the placeholder as your real ID. Treat it like a password.
+- **`player`**: Enter your own `media_player` entity. `schritt: 0.03` changes the level by three percentage points, within the range of 0–100%.
 
 ```yaml
 alias: FreeKiosk Gecko - Lautstärketasten
@@ -47,20 +49,20 @@ mode: queued
 max: 8
 ```
 
-Speichern und sicherstellen, dass die Automation aktiviert ist. Die YAML-Datei enthält **eine** Automation für den UI-Editor, keine vollständige `configuration.yaml`.
+Save and make sure the automation is enabled. This YAML describes **one automation** for the UI editor, not a complete `configuration.yaml`.
 
-## 3. FreeKiosk Gecko verbinden
+## 3. Connect FreeKiosk Gecko
 
-1. **Sicherheit → Lautstärkeregelung → An Webhook senden** öffnen.
-2. Die direkt vom Tablet erreichbare Adresse eintragen: `http://homeassistant.local:8123/api/webhook/DEINE_GEHEIME_ID`. Wenn der Hostname nicht auflösbar ist, die lokale Home-Assistant-Adresse verwenden. Bevorzugt HTTPS mit einem vom Tablet akzeptierten Zertifikat nutzen, sofern bereits eingerichtet. Die finale Adresse eintragen: Der Webhook-Client folgt keinen Weiterleitungen.
-3. Bei eingeschaltetem Ziel zuerst **Leiser testen** und am Gerät prüfen, ob sich die Lautstärke wirklich ändert. Danach speichern und die physischen Tasten auf einer Gecko-Seite bzw. Dashboard-Kachel ausprobieren.
+1. Open **Security → Volume Control → Send to webhook**.
+2. Enter an address the tablet can reach directly, for example `http://homeassistant.local:8123/api/webhook/DEINE_GEHEIME_ID`. If the hostname does not resolve, use the local Home Assistant address. Prefer HTTPS with a certificate the tablet trusts if already configured. Use the final URL: the client does not follow redirects.
+3. With the target device on, select **Test quieter** and verify that the speaker really gets quieter. Save, then try the physical volume buttons on a Gecko page or dashboard tile.
 
-**Nur im eigenen Netz verwenden.** Die ID ist das Geheimnis; es wird kein Home-Assistant-Token benötigt. `local_only: true` beibehalten, nicht per Portweiterleitung oder öffentlichem Reverse Proxy freigeben, Adresse nicht in GitHub-Issues oder Screenshots posten. HTTP überträgt die URL unverschlüsselt, daher nur im vertrauenswürdigen LAN verwenden. Die URL wird von FreeKiosk nicht in portable Einstellungen exportiert.
+**Use only on your own network.** The webhook ID is the secret; no Home Assistant token is needed. Leave `local_only: true` enabled, do not expose the webhook via port forwarding or a public reverse proxy, and never post its URL in GitHub issues or screenshots. HTTP sends the URL unencrypted, so use HTTP only on a trusted LAN. FreeKiosk does not include that URL in portable settings exports.
 
-## Wenn es nicht klappt
+## Troubleshooting
 
-- **HTTP 200, aber die Lautstärke ändert sich nicht:** Die Antwort bestätigt keine Geräteaktion. In der Home-Assistant-Automation den Trace und die Zielentität prüfen. Ein ausgeschaltetes, nicht verfügbares oder nicht meldendes Gerät wird absichtlich nicht gesteuert.
-- **Testknöpfe funktionieren, physische Tasten nicht:** Die App muss ihren Kiosk anzeigen und Android muss ihr die Tastenereignisse zustellen. Außerhalb des Kiosks oder in den Einstellungen bleiben die Tasten unverändert.
-- **Lauter öffnet die PIN:** Der optionale Fünffach-Lauter-Kurzbefehl bleibt aktiv, wenn er eingeschaltet ist. Die ersten vier Tastendrücke können das Ziel bereits lauter stellen. Nutze zum Öffnen der Einstellungen die Touch-Geste oder deaktiviere den Kurzbefehl.
+- **HTTP 200, but the volume does not change:** The response does not confirm the speaker action. Check the automation trace and target entity in Home Assistant. The automation deliberately skips devices that are off, unavailable, or not reporting a volume level.
+- **Test buttons work, but physical buttons do not:** The kiosk must be visible and Android has to deliver the button events to it. The buttons are not remapped in settings or outside the kiosk.
+- **Volume Up opens the PIN screen:** The optional five-press Volume Up shortcut remains active when enabled. The first four presses can already raise the target volume. Use the touch gesture to open settings or disable the shortcut.
 
-Quellen: [Home-Assistant-Webhooks](https://www.home-assistant.io/triggers/webhook/) · [Media-Player-Aktionen](https://www.home-assistant.io/integrations/media_player/) · [LinkPlay](https://www.home-assistant.io/integrations/linkplay/).
+Sources: [Home Assistant webhooks](https://www.home-assistant.io/triggers/webhook/) · [Media player actions](https://www.home-assistant.io/integrations/media_player/) · [LinkPlay](https://www.home-assistant.io/integrations/linkplay/).

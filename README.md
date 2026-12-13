@@ -1,28 +1,27 @@
 # FreeKiosk Gecko Fire-Test
 
-> Quellcode für Beta 5, ohne ML Kit und Play Services. [Build und Lizenzhinweise](FIRE-TEST.md). Hier wird keine APK angeboten.
+[Deutsch](README.de.md) · [Build and licensing notes](FIRE-TEST.md) · [Releases](https://github.com/patelphill6-byte/freekiosk-gecko/releases)
 
-Ein inoffizieller, mit KI erstellter Fork von [FreeKiosk](https://github.com/RushB-fr/freekiosk), um einem älteren Amazon Fire (ehemals Kindle Fire) als Dashboard im privaten Heimnetz ein zweites Leben zu geben. **Dieser Fork wird nicht gewartet.** Es gibt keinen Support und keine zugesagten Sicherheitsupdates. Nicht für öffentlich erreichbare oder sicherheitskritische Installationen gedacht.
+Beta 5 uses GeckoView without ML Kit or Google Play Services. This is an unofficial, AI-assisted fork of [FreeKiosk](https://github.com/RushB-fr/freekiosk), made to give an older Amazon Fire (formerly Kindle Fire) a second life as a dashboard on a private home network. **This fork is not maintained.** There is no support and no commitment to provide security updates. It is not intended for internet-facing or security-critical installations.
 
-Ein Fire HD 10 läuft im privaten Praxistest bislang ohne beobachtete Fehler, einschließlich der umgelegten Lautstärketasten. Andere Modelle sind nicht praktisch getestet; siehe [Fire-Kompatibilität](docs/fire-compatibility.md).
+## What changed?
 
-## Was wurde geändert?
+- **GeckoView 162** is the default for web dashboards and tiles. Android WebView is still available and handles certain features such as local files, PDF and print workflows, and configured HTTP authentication. The two browsers keep separate sessions. Gecko does not replace every WebView-specific feature.
+- **Remap the physical volume buttons.** While the kiosk is visible, Volume Up and Volume Down can call a local HTTP(S) webhook instead of changing the tablet volume. Home Assistant can route the buttons to a device of your choice. No changes to the displayed pages are needed. [Setup with YAML](docs/home-assistant-volume.md).
+- **Install alongside the original.** Its separate app ID is `com.freekiosk.gecko.firetest`. The original FreeKiosk and its settings stay separate; no settings or device-owner privileges are transferred. FreeKiosk Cloud and the upstream in-app updater are disabled.
+- The Android build is adapted for GeckoView 162. The minimum is still Android 8 (API 26), and the build contains both 32-bit and 64-bit ARM binaries.
 
-- **GeckoView 162** als Standard für Web-Dashboards und Kacheln. Android WebView bleibt auswählbar; bestimmte Funktionen, etwa lokale Dateien, PDF-/Druckpfade und konfigurierte HTTP-Authentifizierung, nutzen weiterhin WebView. Beide Browser führen getrennte Sitzungen. Gecko ersetzt nicht jede WebView-Sonderfunktion.
-- **Physische Lautstärketasten umbelegbar:** Der sichtbare Kiosk kann Lauter/Leiser als lokalen HTTP(S)-Webhook statt an die Tablet-Lautstärke schicken. Ein Home-Assistant-Ziel ist frei wählbar. Kein Eingriff in die Webseiten nötig. [Einrichtung mit YAML](docs/home-assistant-volume.md).
-- **Parallel installierbar:** Eigene App-ID `com.freekiosk.gecko.firetest`. Das originale FreeKiosk und seine Einstellungen bleiben getrennt. Es werden keine Einstellungen oder Device-Owner-Rechte übertragen. FreeKiosk Cloud und der Upstream-In-App-Updater sind in diesem Fork deaktiviert.
-- Das Android-Buildsystem ist an GeckoView 162 angepasst. Der Mindeststand bleibt Android 8 (API 26); der Testbuild enthält ARM 32/64 Bit.
+Beta 5 was tested in everyday use on one Fire HD 10: responsive scrolling, media playback, the Dune catalog, normal dimming, and the remapped volume buttons all worked. Other models have not been tested in practice. See [Fire compatibility](docs/fire-compatibility.md).
 
-Beta 5 wurde auf einem Fire HD 10 erfolgreich im Alltag getestet: flüssige Bedienung, Medienwiedergabe, Dune-Katalog, normales Dimmen und Lautstärketasten. Andere Fire-Modelle sind nicht praktisch bestätigt.
+If an older tablet stutters, try switching off **Keep tiles loaded** first.
 
-Tipp für schwächere Fire-Tablets: Bei Rucklern zunächst **„Kacheln geladen lassen“** ausschalten.
+## Build it yourself
 
-## Selbst bauen
-
-Basis: Upstream-Commit `8065c68e2330e06f6b312df5b816e4ba89cb33ec`. Voraussetzungen: Node 22, JDK 17, Android-Plattformen 36 und 37.2, Build Tools 35.0.0, 36.0.0 und 37.0.0, NDK 27.1.12297006 und CMake 3.22.1.
+Based on upstream commit `8065c68e2330e06f6b312df5b816e4ba89cb33ec`. Requirements: Node 22, JDK 17, Android platforms 36 and 37.2, Build Tools 35.0.0, 36.0.0, and 37.0.0, NDK 27.1.12297006, and CMake 3.22.1. The Gecko preparation step needs `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) with Android platform 37.2 installed.
 
 ```sh
 npm ci
+bash tooling/fire-test/prepare-geckoview.sh
 npm run typecheck
 npm test -- --runInBand
 cd android
@@ -30,10 +29,10 @@ cp -n gradle.properties.template gradle.properties
 ./gradlew :app:assembleRelease -PnewArchEnabled=true -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
 ```
 
-Nur für eigene Tests: `adb install -r app/build/outputs/apk/release/app-release.apk`. Die eingecheckte **öffentliche Upstream-Debugsignatur** ist kein Vertrauensanker für öffentliche APKs. Ein Wechsel zu einem privaten Releaseschlüssel verhindert ein direktes Update solcher Testbuilds; zuerst die persönlichen Einstellungen sichern. Der öffentliche GitHub-Stand ist **Quellcode-only**; CI lädt keine APK hoch.
+For your own testing only: `adb install -r app/build/outputs/apk/release/app-release.apk`. The checked-in **public upstream debug signing key** is not a suitable trust anchor for a public APK. A build signed with a different key cannot update an existing installation with the same app ID; back up your personal settings first. CI does not upload APKs. Installable release files belong under Releases, not in Git.
 
-## Lizenzen und Herkunft
+## Licenses and provenance
 
-Das MIT-Copyright des Originals bleibt in [LICENSE](LICENSE). Mozilla GeckoView und andere Bibliotheken behalten ihre eigenen Lizenzen und Hinweise: [Third-party notices](THIRD-PARTY-NOTICES.md), [Veröffentlichungsprüfung](docs/release-license-review.md), [exakter Gecko-Quellnachweis](docs/gecko-source-provenance.md), [LGPL-Bibliotheken neu bauen und austauschen](docs/gecko-lgpl-rebuild.md). Nicht mit RushB, Mozilla oder Amazon verbunden.
+The original MIT copyright notice remains in [LICENSE](LICENSE). Mozilla GeckoView and the other libraries retain their own licenses and notices: [Third-party notices](THIRD-PARTY-NOTICES.md), [release license review](docs/release-license-review.md), [exact Gecko source provenance](docs/gecko-source-provenance.md), and [how to rebuild and replace LGPL libraries](docs/gecko-lgpl-rebuild.md). This project is not affiliated with RushB, Mozilla, or Amazon.
 
-[Originale FreeKiosk-README](UPSTREAM-README.md) (beschreibt Upstream, nicht diesen Fork).
+The [original FreeKiosk README](UPSTREAM-README.md) describes upstream, not this fork.

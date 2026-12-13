@@ -1,18 +1,20 @@
 # FreeKiosk Gecko Fire-Test · 2.1.1-beta.5
 
-**Getesteter Beta-5-Quellstand.** App-ID `com.freekiosk.gecko.firetest` statt `com.freekiosk.gecko`. Das originale FreeKiosk und Beta 4 müssen nicht deinstalliert werden. Anmeldung, Startseite und die Webhook-Adresse werden nicht aus einer anderen Installation übernommen. Nicht als Geräteadministrator oder Standard-Launcher einrichten, solange Beta 4 benutzt wird. Nur eine der beiden Apps im Vordergrund testen; keine doppelten Automationen oder Serverports aktivieren.
+[Deutsch](FIRE-TEST.de.md)
 
-GeckoView 162 bleibt der Standard. Diese Fassung enthält weder Google Play Services (einschließlich FIDO) noch ML Kit. Einrichtung per QR-Code und Gecko-Passkeys sind deaktiviert. Home Assistant, Music Assistant und Dune benötigen keine Änderungen; die passenden Adressen werden im Test separat von Hand eingetragen.
+**Tested Beta 5 source.** The app ID is `com.freekiosk.gecko.firetest` rather than `com.freekiosk.gecko`. You do not need to uninstall original FreeKiosk or Beta 4. Sign-in, start page, and webhook URL are not imported from another installation. Do not set this build as device administrator or as the default launcher while using Beta 4. Test only one of the two apps in the foreground at a time; do not activate duplicate automations or server ports.
 
-## Auf dem Fire ausprobieren
+GeckoView 162 remains the default. This build includes neither Google Play Services (including FIDO) nor ML Kit. QR-code setup and Gecko passkeys are disabled. Home Assistant, Music Assistant, and Dune do not need to be changed; enter their addresses manually in this separate test app.
 
-1. APK installieren und **FreeKiosk Gecko Fire-Test** öffnen. Home-Assistant-Adresse manuell eintragen. Normale Anmeldung, Kacheln und das Scrollen in Music Assistant und Dune testen. **„Kacheln geladen lassen“** zunächst ausgeschaltet lassen.
-2. Unter **Sicherheit → Lautstärkeregelung → An Webhook senden** die Adresse des eigenen Webhooks eintragen. Als Empfänger genügt eine passende [Home-Assistant-Automation mit Platzhaltern](docs/home-assistant-volume.md). Zuerst **Leiser testen**, dann die physischen Tasten in zwei unterschiedlichen Kacheln prüfen.
-3. Die Test-App schließen und neu starten. Optional FLAC-/Videowiedergabe im Gecko-Kiosk testen. Eine native LGPL-Ersatzbibliothek ist **nicht** Teil dieser Fassung: Sie dient dem ersten Gerätetest des separaten Builds, noch nicht dem Laufzeittest einer neu kompilierten Ersatzbibliothek.
+## Try it on a Fire tablet
 
-## Selbst bauen
+1. Install the APK and open **FreeKiosk Gecko Fire-Test**. Enter the Home Assistant address manually. Test ordinary sign-in, tiles, and scrolling in Music Assistant and Dune. Leave **Keep tiles loaded** off to start.
+2. Open **Security → Volume Control → Send to webhook** and enter your webhook URL. See the [Home Assistant automation with placeholders](docs/home-assistant-volume.md) for a receiver. Try **Test quieter** first, then test the physical buttons on two different tiles.
+3. Close and reopen the test app. Optionally play FLAC or video in the Gecko kiosk. This build does **not** contain experimental LGPL replacements. Its device test does not establish that newly compiled replacement libraries actually run.
 
-Voraussetzungen wie in der [README](README.md), zusätzlich Bash, Python 3, Curl und Unzip. Die Vorbereitung benötigt `ANDROID_HOME` (oder `ANDROID_SDK_ROOT`) mit `platforms;android-37.2`:
+## Build it yourself
+
+See the [README](README.md) for prerequisites. You will also need Bash, Python 3, Curl, and Unzip. Preparation requires `ANDROID_HOME` (or `ANDROID_SDK_ROOT`) with `platforms;android-37.2` installed:
 
 ```sh
 npm ci
@@ -24,8 +26,8 @@ cp -n gradle.properties.template gradle.properties
 ./gradlew :app:assembleRelease -PnewArchEnabled=true -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
 ```
 
-Der lokal erstellte Build hat eine eigene Signatur nach Wahl des Erstellers; er ist nicht automatisch ein Update der privat bereitgestellten Test-APK. Keine privaten Keystores, URLs oder Schlüssel veröffentlichen.
+A locally built APK uses the builder’s own signing key and is not automatically an update to a test APK signed with a different key. Do not publish private URLs, keystores, or keys.
 
-## Quellen und Lizenz
+## Source and licenses
 
-Alle 30 nativen Gecko-Bibliotheken für ARM bleiben unverändert. Basis: [exakter Mozilla-Quellbaum](https://github.com/mozilla-firefox/firefox/commit/28eab01ab96ba4885f9f693a946bf027b7d15658), [vollständiger Download](https://codeload.github.com/mozilla-firefox/firefox/tar.gz/28eab01ab96ba4885f9f693a946bf027b7d15658). Die zwei unter der MPL geänderten Java-Dateien und die Erzeugung des geänderten AAR sind unter `tooling/fire-test/` im Quellpaket enthalten. Der VisionCamera-Patch liegt unter `patches/`. Unter `docs/gecko-source-provenance.md` steht der Nachweis der unveränderten nativen Mozilla-Basis. Die veröffentlichungsfertige Fassung ist ein Quellstand ohne APK. Den Austausch nativer LGPL-Dateien beschreibt die [LGPL-Anleitung](docs/gecko-lgpl-rebuild.md).
+All 30 native Gecko libraries for ARM remain unchanged. The basis is this [exact Mozilla source tree](https://github.com/mozilla-firefox/firefox/commit/28eab01ab96ba4885f9f693a946bf027b7d15658) ([full source download](https://codeload.github.com/mozilla-firefox/firefox/tar.gz/28eab01ab96ba4885f9f693a946bf027b7d15658)). The two modified Java sources under the MPL and the procedure to generate the modified AAR are in `tooling/fire-test/`. The VisionCamera patch is in `patches/`. See [Gecko source provenance](docs/gecko-source-provenance.md) for evidence that the underlying native components are unchanged, and the [LGPL guide](docs/gecko-lgpl-rebuild.md) for replacement instructions.
