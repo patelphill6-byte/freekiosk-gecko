@@ -1122,7 +1122,7 @@ class OverlayService : Service() {
                 // Chercher la task de FreeKiosk
                 for (task in tasks) {
                     val taskInfo = task.taskInfo
-                    if (taskInfo.baseActivity?.packageName == packageName) {
+                    if (taskInfo?.baseActivity?.packageName == packageName) {
                         DebugLog.d("OverlayService", "Found FreeKiosk task, moving to front")
                         task.moveToFront()
                         DebugLog.d("OverlayService", "Successfully moved FreeKiosk to front")

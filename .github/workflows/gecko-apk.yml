@@ -3,9 +3,9 @@ name: FreeKiosk Gecko APK
 on:
   workflow_dispatch:
   push:
-    branches: [geckoview]
+    branches: [geckoview-current]
   pull_request:
-    branches: [geckoview]
+    branches: [geckoview-current]
 
 permissions:
   contents: read
@@ -33,7 +33,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test -- --runInBand --silent
       - name: Install Android toolchain
-        run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+        run: |
+          sdkmanager "cmdline-tools;24.0"
+          "$ANDROID_HOME/cmdline-tools/24.0/bin/sdkmanager" "platforms;android-36" "platforms;android-37.2" "build-tools;35.0.0" "build-tools;36.0.0" "build-tools;37.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
       - name: Assemble self-contained ARM test APK
         working-directory: android
         run: |
@@ -43,10 +45,10 @@ jobs:
       - name: Verify package identity, SDK, signing and bundled JavaScript
         run: |
           apk=android/app/build/outputs/apk/release/app-release.apk
-          tools="$ANDROID_HOME/build-tools/36.0.0"
-          "$tools/aapt" dump badging "$apk" > apk-info.txt
+          tools="$ANDROID_HOME/build-tools/37.0.0"
+          "$tools/aapt2" dump badging "$apk" > apk-info.txt
           grep -F "package: name='com.freekiosk.gecko'" apk-info.txt
-          grep -F "sdkVersion:'26'" apk-info.txt
+          grep -F "minSdkVersion:'26'" apk-info.txt
           "$tools/apksigner" verify --print-certs "$apk"
           unzip -Z1 "$apk" > apk-files.txt
           grep -Fx 'assets/index.android.bundle' apk-files.txt

@@ -1,0 +1,134 @@
+diff --git a/node_modules/@react-native/gradle-plugin/gradle/libs.versions.toml b/node_modules/@react-native/gradle-plugin/gradle/libs.versions.toml
+--- a/node_modules/@react-native/gradle-plugin/gradle/libs.versions.toml
++++ b/node_modules/@react-native/gradle-plugin/gradle/libs.versions.toml
+@@ -1,10 +1,10 @@
+ [versions]
+-agp = "8.12.0"
++agp = "9.5.3"
+ gson = "2.8.9"
+ guava = "31.0.1-jre"
+ javapoet = "1.13.0"
+ junit = "4.13.2"
+-kotlin = "2.1.20"
++kotlin = "2.4.21"
+ assertj = "3.25.1"
+ ktfmt = "0.22.0"
+ 
+diff --git a/node_modules/@react-native/gradle-plugin/shared-testutil/build.gradle.kts b/node_modules/@react-native/gradle-plugin/shared-testutil/build.gradle.kts
+--- a/node_modules/@react-native/gradle-plugin/shared-testutil/build.gradle.kts
++++ b/node_modules/@react-native/gradle-plugin/shared-testutil/build.gradle.kts
+@@ -21,15 +21,14 @@
+ 
+ dependencies { implementation(libs.junit) }
+ 
+-java { targetCompatibility = JavaVersion.VERSION_11 }
++java { targetCompatibility = JavaVersion.VERSION_17 }
+ 
+ kotlin { jvmToolchain(17) }
+ 
+ tasks.withType<KotlinCompile>().configureEach {
+   compilerOptions {
+-    apiVersion.set(KotlinVersion.KOTLIN_1_8)
+-    // See comment above on JDK 11 support
+-    jvmTarget.set(JvmTarget.JVM_11)
++    apiVersion.set(KotlinVersion.KOTLIN_2_0)
++    jvmTarget.set(JvmTarget.JVM_17)
+     allWarningsAsErrors.set(
+         project.properties["enableWarningsAsErrors"]?.toString()?.toBoolean() ?: false
+     )
+diff --git a/node_modules/@react-native/gradle-plugin/shared/build.gradle.kts b/node_modules/@react-native/gradle-plugin/shared/build.gradle.kts
+--- a/node_modules/@react-native/gradle-plugin/shared/build.gradle.kts
++++ b/node_modules/@react-native/gradle-plugin/shared/build.gradle.kts
+@@ -27,15 +27,14 @@
+   testImplementation(project(":shared-testutil"))
+ }
+ 
+-java { targetCompatibility = JavaVersion.VERSION_11 }
++java { targetCompatibility = JavaVersion.VERSION_17 }
+ 
+ kotlin { jvmToolchain(17) }
+ 
+ tasks.withType<KotlinCompile>().configureEach {
+   compilerOptions {
+-    apiVersion.set(KotlinVersion.KOTLIN_1_8)
+-    // See comment above on JDK 11 support
+-    jvmTarget.set(JvmTarget.JVM_11)
++    apiVersion.set(KotlinVersion.KOTLIN_2_0)
++    jvmTarget.set(JvmTarget.JVM_17)
+     allWarningsAsErrors.set(
+         project.properties["enableWarningsAsErrors"]?.toString()?.toBoolean() ?: false
+     )
+diff --git a/node_modules/@react-native/gradle-plugin/settings-plugin/build.gradle.kts b/node_modules/@react-native/gradle-plugin/settings-plugin/build.gradle.kts
+--- a/node_modules/@react-native/gradle-plugin/settings-plugin/build.gradle.kts
++++ b/node_modules/@react-native/gradle-plugin/settings-plugin/build.gradle.kts
+@@ -45,18 +45,15 @@
+   testImplementation(project(":shared-testutil"))
+ }
+ 
+-// We intentionally don't build for Java 17 as users will see a cryptic bytecode version
+-// error first. Instead we produce a Java 11-compatible Gradle Plugin, so that AGP can print their
+-// nice message showing that JDK 11 (or 17) is required first
+-java { targetCompatibility = JavaVersion.VERSION_11 }
++// GeckoView fork: AGP 9.5 and this build plugin require Java 17.
++java { targetCompatibility = JavaVersion.VERSION_17 }
+ 
+ kotlin { jvmToolchain(17) }
+ 
+ tasks.withType<KotlinCompile>().configureEach {
+   compilerOptions {
+-    apiVersion.set(KotlinVersion.KOTLIN_1_8)
+-    // See comment above on JDK 11 support
+-    jvmTarget.set(JvmTarget.JVM_11)
++    apiVersion.set(KotlinVersion.KOTLIN_2_0)
++    jvmTarget.set(JvmTarget.JVM_17)
+     allWarningsAsErrors.set(
+         project.properties["enableWarningsAsErrors"]?.toString()?.toBoolean() ?: false
+     )
+diff --git a/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/build.gradle.kts b/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/build.gradle.kts
+--- a/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/build.gradle.kts
++++ b/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/build.gradle.kts
+@@ -55,18 +55,15 @@
+   testImplementation(project(":shared-testutil"))
+ }
+ 
+-// We intentionally don't build for Java 17 as users will see a cryptic bytecode version
+-// error first. Instead we produce a Java 11-compatible Gradle Plugin, so that AGP can print their
+-// nice message showing that JDK 11 (or 17) is required first
+-java { targetCompatibility = JavaVersion.VERSION_11 }
++// GeckoView fork: AGP 9.5 and this build plugin require Java 17.
++java { targetCompatibility = JavaVersion.VERSION_17 }
+ 
+ kotlin { jvmToolchain(17) }
+ 
+ tasks.withType<KotlinCompile>().configureEach {
+   compilerOptions {
+-    apiVersion.set(KotlinVersion.KOTLIN_1_8)
+-    // See comment above on JDK 11 support
+-    jvmTarget.set(JvmTarget.JVM_11)
++    apiVersion.set(KotlinVersion.KOTLIN_2_0)
++    jvmTarget.set(JvmTarget.JVM_17)
+     allWarningsAsErrors.set(
+         project.properties["enableWarningsAsErrors"]?.toString()?.toBoolean() ?: false
+     )
+diff --git a/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/src/main/kotlin/com/facebook/react/ReactPlugin.kt b/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/src/main/kotlin/com/facebook/react/ReactPlugin.kt
+--- a/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/src/main/kotlin/com/facebook/react/ReactPlugin.kt
++++ b/node_modules/@react-native/gradle-plugin/react-native-gradle-plugin/src/main/kotlin/com/facebook/react/ReactPlugin.kt
+@@ -85,6 +85,9 @@
+       configureDevServerLocation(project)
+       configureBackwardCompatibilityReactMap(project)
+       configureJavaToolChains(project)
++      // Configure every library once, before AGP finalizes any of their DSLs.
++      configureBuildConfigFieldsForLibraries(project)
++      configureNamespaceForLibraries(project)
+ 
+       project.extensions.getByType(ApplicationAndroidComponentsExtension::class.java).apply {
+         onVariants(selector().all()) { variant ->
+@@ -98,8 +101,6 @@
+     }
+ 
+     // Library Only Configuration
+-    configureBuildConfigFieldsForLibraries(project)
+-    configureNamespaceForLibraries(project)
+     project.pluginManager.withPlugin("com.android.library") {
+       configureCodegen(project, extension, rootExtension, isLibrary = true)
+     }

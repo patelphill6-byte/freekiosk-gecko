@@ -91,3 +91,6 @@
 -dontwarn net.jpountz.xxhash.**
 -dontwarn org.jboss.marshalling.**
 -dontwarn org.osgi.annotation.bundle.Export
+
+# Preserve the previous release build's R8 behavior under AGP 9.
+-dontoptimize

@@ -8,14 +8,14 @@ Device Owner transfer, or uninstall of stock FreeKiosk is part of the test.
 
 ## Build and installation
 
-In a real GitHub fork, push the `geckoview` branch to run **FreeKiosk Gecko APK**
+In a real GitHub fork, push the `geckoview-current` branch to run **FreeKiosk Gecko APK**
 in Actions. If fork workflows are disabled, enable them in the fork's Actions page,
-then open that workflow and select **Run workflow**, branch `geckoview`.
+then open that workflow and select **Run workflow**, branch `geckoview-current`.
 Download the ARM test artifact from the resulting run; it contains the standalone APK
 and SHA-256. The GitHub CI APK is test-signed with the upstream repository's public
 debug key; do not treat it as a trusted production release.
 
-Local equivalent: Node 22, JDK 17, Android SDK 36, Build Tools 35.0.0 and 36.0.0,
+Local equivalent: Node 22, JDK 17, Android compile SDK 37.2, Build Tools 35.0.0, 36.0.0 and 37.0.0,
 NDK 27.1.12297006, CMake 3.22.1. Run:
 
 ```sh
@@ -36,6 +36,7 @@ the tablet's launcher or device owner just to test this build.
 1. Open **FreeKiosk Gecko**, enter the Home Assistant dashboard URL in its own
    Settings, and log in separately. The existing app and credentials are untouched.
 2. **Display → Browser engine** offers GeckoView (default) or Android WebView.
+   Leave **Dashboard → Keep tiles loaded** off on the Fire HD 10.
    Check Music Assistant directly and in the dashboard: scroll vertically through
    the library, swipe horizontally in the web UI, search, and play a track.
 3. For FreeKiosk's separate two-finger tile-switch gesture, enable it in Dashboard
@@ -55,9 +56,9 @@ Android WebView keep separate browser profiles. The upstream cloud service and
 in-app updater are disabled in this fork.
 
 GeckoView is compiled code from Mozilla under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/).
-This experiment pins [GeckoView 153.0.20260810162159](https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/153.0.20260810162159/)
-for the upstream Android SDK 36 toolchain; it is **not the current engine**.
-Use this version only to test trusted local dashboards. Upgrade the Android build
-toolchain and GeckoView before any public browser rollout. Gecko's build reports Firefox 153.0.4. The corresponding source is available from
-[Mozilla's Firefox 153.0.4 source archive](https://archive.mozilla.org/pub/firefox/releases/153.0.4/source/)
-and [Mozilla's GeckoView repository artifact](https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/153.0.20260810162159/geckoview-153.0.20260810162159-sources.jar).
+This build pins the stable Mozilla artifact
+[GeckoView 162.0.20261204170453](https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/162.0.20261204170453/).
+Compile SDK 37.2 is a build requirement, not a device requirement. The APK still
+declares Android 8 (API 26) as its minimum. Corresponding sources:
+[Firefox 162.0 source archive](https://archive.mozilla.org/pub/firefox/releases/162.0/source/) and
+[GeckoView sources](https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/162.0.20261204170453/geckoview-162.0.20261204170453-sources.jar).

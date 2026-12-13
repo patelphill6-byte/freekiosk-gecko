@@ -110,9 +110,13 @@ def jscFlavor = 'io.github.react-native-community:jsc-android:2026004.+'
 def hermesEnabled = true
 
 android {
+    buildFeatures {
+        buildConfig true
+        resValues true
+    }
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
-    compileSdk rootProject.ext.compileSdkVersion
+    compileSdkVersion rootProject.ext.geckoCompileSdkVersion
 
     namespace "com.freekiosk"
     testOptions {
@@ -123,8 +127,8 @@ android {
         applicationId "com.freekiosk.gecko"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 57
-        versionName "2.1.1-beta.1"
+        versionCode 59
+        versionName "2.1.1-beta.3"
 
         // Expose self-update flag to both Kotlin (BuildConfig) and JS (via UpdateModule constants)
         buildConfigField "boolean", "ENABLE_SELF_UPDATE", "${enableSelfUpdate}"
@@ -203,7 +207,7 @@ android {
             signingConfig signingConfigs.release
             minifyEnabled enableProguardInReleaseBuilds
             shrinkResources true
-            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
     }
 
@@ -269,11 +273,11 @@ def copyThirdPartyNotices = tasks.register('copyThirdPartyNotices', Copy) {
     from rootProject.file('../THIRD-PARTY-NOTICES.md')
     into thirdPartyNoticesDir
 }
-android.sourceSets.main.assets.srcDir(thirdPartyNoticesDir)
+android.sourceSets.main.assets.srcDir(thirdPartyNoticesDir.get().asFile)
 tasks.named('preBuild') { dependsOn(copyThirdPartyNotices) }
 
 dependencies {
-    implementation("org.mozilla.geckoview:geckoview:153.0.20260810162159")
+    implementation("org.mozilla.geckoview:geckoview:162.0.20261204170453")
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     implementation("androidx.mediarouter:mediarouter:1.8.1")

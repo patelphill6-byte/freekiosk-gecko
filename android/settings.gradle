@@ -11,3 +11,10 @@ extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autoli
 rootProject.name = 'FreeKiosk'
 include ':app'
 includeBuild('../node_modules/@react-native/gradle-plugin')
+
+// Keep the legacy native modules on the same AGP as the app and the RN build plugin.
+gradle.beforeProject { p ->
+    p.buildscript.configurations.matching { it.name == 'classpath' }.configureEach {
+        resolutionStrategy.force('com.android.tools.build:gradle:9.5.3')
+    }
+}
