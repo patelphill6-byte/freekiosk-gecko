@@ -2,7 +2,11 @@
 
 [Home Assistant setup](https://github.com/patelphill6-byte/freekiosk-gecko/wiki) · [Deutsch](https://github.com/patelphill6-byte/freekiosk-gecko/wiki/Deutsch) · [Original FreeKiosk](https://github.com/RushB-fr/freekiosk)
 
-Some older Amazon Fire tablets (formerly Kindle Fire) are still useful as home dashboards, but LineageOS is not an option on every model. If the tablet has to stay on Fire OS, its older Android WebView can struggle with modern web interfaces such as Fluvy and Music Assistant. This unofficial, AI-assisted FreeKiosk fork bundles GeckoView so the dashboard can use a newer browser engine without replacing Fire OS. On the tested Fire HD 10, switching to Gecko fixed scrolling in Music Assistant. Fluvy helped motivate the fork but was not separately verified on this build. **This is an unmaintained hobby project for private home networks.** No support or security updates are promised. Do not use it as an internet-facing or security-critical kiosk.
+Some older Amazon Fire tablets (formerly Kindle Fire) are still useful as home dashboards, but LineageOS is not an option on every model. If the tablet has to stay on Fire OS, its older Android WebView can struggle with modern web interfaces such as Fluvy and Music Assistant. This unofficial FreeKiosk fork bundles GeckoView so the dashboard can use a newer browser engine without replacing Fire OS. On the tested Fire HD 10, switching to Gecko fixed scrolling in Music Assistant. Fluvy helped motivate the fork but was not separately verified on this build.
+
+**Built with AI tools.** AI was used during development; this fork does not add any AI features to FreeKiosk.
+
+**This is an unmaintained hobby project for private home networks.** No support or security updates are promised. Do not use it as an internet-facing or security-critical kiosk.
 
 ## What changed from FreeKiosk?
 
