@@ -15,12 +15,12 @@ An unofficial [FreeKiosk](https://github.com/RushB-fr/freekiosk) fork that gives
 
 ## APK verification
 
-For the unmodified Beta 5 test APK `FreeKiosk-Gecko-Fire-Test-2.1.1-beta.5-ARM.apk`:
+For the original Beta 5 test APK `FreeKiosk-Gecko-Fire-Test-2.1.1-beta.5-ARM.apk`:
 
 - SHA-256: `17a905d427118a6f35721ef055a11512951648fea691dd46216f90e336888abf`
 - Signing certificate SHA-256: `5bea5a1e13cde4150bbb4a47539ca4d85113b18570be912af8c5bbbe9c5dfa40`
 
-This is the separate Beta 5 test signer, not the upstream debug key. If the APK is re-signed, these checksums must be updated before distribution.
+This is the separate Beta 5 test signer, not the upstream debug key. If you re-sign the APK, its file hash and certificate fingerprint will differ.
 
 ## What developers can replace
 
@@ -52,7 +52,7 @@ Inoffizieller Fork von [FreeKiosk](https://github.com/RushB-fr/freekiosk), um ä
 - GeckoView `162.0.20261204170453` als Browser für Dashboards; Android WebView bleibt für die entsprechenden Ansichten verfügbar. Kein ML Kit und keine Google Play Services. QR-Einrichtung und Gecko-Passkeys sind deaktiviert.
 - Die physischen Lautstärketasten können bei sichtbarer Kiosk-App statt des Tablets z. B. einen Lautsprecher über einen Home-Assistant-Webhook steuern. Die [Wiki-Anleitung](https://github.com/patelphill6-byte/freekiosk-gecko/wiki) zeigt ein YAML-Beispiel mit Platzhaltern.
 - Separat installierbar neben Original-FreeKiosk und Beta 4. Einstellungen und Webhook-Adressen werden nicht übernommen. Ein Update über eine anders signierte APK mit derselben App-ID ist nicht möglich.
-- Android 8 (API 26) oder neuer mit ARMv7 oder ARM64. Auf einem Fire HD 10 erfolgreich getestet: Scrollen in Music Assistant und einem lokalen Medienkatalog, Medien und Audio, Bildschirmdimmen und Lautstärketasten. Andere Fire-Modelle sind nicht praktisch getestet.
+- Android 8 (API 26) oder neuer mit ARMv7 oder ARM64. Auf einem Fire HD 10 getestet: Scrollen in Music Assistant und in einem lokalen Medienkatalog, Audio- und Videowiedergabe, Bildschirmdimmen und Lautstärketasten. Andere Fire-Modelle sind nicht praktisch getestet.
 
 ### APK prüfen
 
@@ -61,7 +61,7 @@ Für die unveränderte Beta-5-Test-APK `FreeKiosk-Gecko-Fire-Test-2.1.1-beta.5-A
 - SHA-256: `17a905d427118a6f35721ef055a11512951648fea691dd46216f90e336888abf`
 - SHA-256 des Signaturzertifikats: `5bea5a1e13cde4150bbb4a47539ca4d85113b18570be912af8c5bbbe9c5dfa40`
 
-Das ist der separate Beta-5-Testsignierer, nicht der Upstream-Debugschlüssel. Bei einer neuen Signierung müssen die Prüfsummen vor der Weitergabe aktualisiert werden.
+Das ist der separate Beta-5-Testsignierer, nicht der Upstream-Debugschlüssel. Wer die APK neu signiert, erhält eine andere Datei-Prüfsumme und einen anderen Zertifikat-Fingerabdruck.
 
 ### Was sich für Entwickler austauschen lässt
 
@@ -69,7 +69,7 @@ Die APK enthält in beiden ARM-Varianten `libmozavutil.so`, `libmozavcodec.so` u
 
 | Bibliothek | Geprüft | Noch nicht geprüft |
 | --- | --- | --- |
-| `libmozavutil.so`, `libmozavcodec.so` | Aus geändertem Mozilla-Quellcode für beide ARM-Varianten gebaut. Exportierte Schnittstellen verglichen, in eine Kopie der APK eingesetzt, Prüfsummen und neue Signatur verifiziert. | Laufzeit mit diesen Ersatzdateien auf dem Fire. |
+| `libmozavutil.so`, `libmozavcodec.so` | Aus geändertem Mozilla-Quellcode für beide ARM-Varianten gebaut. Exportierte Schnittstellen verglichen, in eine Kopie der APK eingesetzt, Prüfsummen und die neue Signatur verifiziert. | Laufzeit mit diesen Ersatzdateien auf dem Fire. |
 | `liblgpllibs.so` (SoundTouch) | Austausch und Neusignierung mit einer markierten Kopie der Originaldatei geprüft. | Vollständiger Neubau mit Mozillas RLBox/WASI-Konfiguration und Laufzeit mit dem Neubau auf dem Fire. |
 
 Die für dieses Release vorgesehene APK enthält die unveränderten nativen Mozilla-Bibliotheken, keine der experimentellen Ersatzdateien. Der Fire-HD-10-Praxistest bezieht sich auf diese Originalbibliotheken.

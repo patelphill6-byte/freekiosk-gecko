@@ -15,9 +15,20 @@ Some older Amazon Fire tablets (formerly Kindle Fire) are still useful as home d
 - **Install alongside the original.** Its separate app ID is `com.freekiosk.gecko.firetest`. The original FreeKiosk and its settings stay separate; no settings or device-owner privileges are transferred. FreeKiosk Cloud and the upstream in-app updater are disabled.
 - The Fire build removes ML Kit and Google Play Services. QR setup and Gecko passkeys are unavailable. The Android build is adapted for GeckoView 162. The minimum is still Android 8 (API 26), and the build contains both 32-bit and 64-bit ARM binaries.
 
-Beta 5 was tested in everyday use on one Fire HD 10: scrolling through a local media catalog, media playback, normal dimming, and the remapped volume buttons all worked. Media server catalogs such as Plex or Jellyfin are possible dashboard pages; those two services were not tested separately. Other models have not been tested in practice. See [Fire compatibility](docs/fire-compatibility.md).
+Beta 5 was tested in everyday use on one Fire HD 10: scrolling through a local media catalog, media playback, normal dimming, and the remapped volume buttons all worked. You can point a tile at a media server’s web interface. Plex and Jellyfin are examples, not tested integrations. Other models have not been tested in practice. See [Fire compatibility](docs/fire-compatibility.md).
 
 If an older tablet stutters, try switching off **Keep tiles loaded** first.
+
+
+## Android WebView vs. GeckoView
+
+**Android WebView** uses the web engine already available on the tablet. That keeps the app smaller. It is still useful for local files and PDF/printing, but the WebView available on older Fire OS versions can lag behind what modern dashboards expect.
+
+**GeckoView** bundles the browser engine used by Firefox inside the APK. That gives the dashboard a different engine without rooting the tablet, installing LineageOS, or replacing Fire OS. On the tested Fire HD 10, switching to Gecko made Music Assistant’s lists scroll properly. This does not guarantee that every web app will work better in Gecko.
+
+Gecko and WebView keep separate login sessions. The bundled engine adds to the APK size; it is updated by installing a newer build of this fork, not by updating Android WebView. This project does not promise future updates.
+
+[Android WebView documentation](https://developer.android.com/develop/ui/views/layout/webapps/webview) · [Mozilla GeckoView documentation](https://source.firefox.dev/docs/mobile/android/geckoview/index.html)
 
 ## Build it yourself
 

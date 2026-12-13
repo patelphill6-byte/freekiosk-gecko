@@ -23,6 +23,17 @@ Beta 5 wurde auf einem Fire HD 10 erfolgreich im Alltag getestet: flüssige Bedi
 
 Tipp für schwächere Fire-Tablets: Bei Rucklern zunächst **„Kacheln geladen lassen“** ausschalten.
 
+
+## Android WebView und GeckoView im Vergleich
+
+**Android WebView** nutzt die Browser-Engine, die auf dem Tablet bereits verfügbar ist. Das hält die App kleiner und funktioniert weiterhin etwa für lokale Dateien oder PDF und Druck. Was moderne Dashboards erwarten, kann das WebView auf älteren Fire-OS-Versionen aber nicht immer leisten.
+
+**GeckoView** bringt die Browser-Engine von Firefox direkt in der APK mit. So können Dashboards eine andere Engine nutzen, ohne das Tablet zu rooten, LineageOS zu installieren oder Fire OS auszutauschen. Auf dem getesteten Fire HD 10 funktionierte das Scrollen in Music Assistant mit Gecko wieder. Das ist keine Garantie für jede Weboberfläche.
+
+Gecko und WebView verwalten Anmeldungen getrennt. Die eingebettete Engine macht die APK größer. Ein Update von Android WebView aktualisiert Gecko nicht; dafür wäre ein neuer Build des Forks nötig. Künftige Updates sind nicht zugesagt.
+
+[Android WebView](https://developer.android.com/develop/ui/views/layout/webapps/webview) · [Mozilla GeckoView](https://source.firefox.dev/docs/mobile/android/geckoview/index.html)
+
 ## Selbst bauen
 
 Basis: Upstream-Commit `8065c68e2330e06f6b312df5b816e4ba89cb33ec`. Voraussetzungen: Node 22, JDK 17, Android-Plattformen 36 und 37.2, Build Tools 35.0.0, 36.0.0 und 37.0.0, NDK 27.1.12297006 und CMake 3.22.1.
