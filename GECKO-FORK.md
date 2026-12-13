@@ -15,7 +15,7 @@ Download the ARM test artifact from the resulting run; it contains the standalon
 and SHA-256. The GitHub CI APK is test-signed with the upstream repository's public
 debug key; do not treat it as a trusted production release.
 
-Local equivalent: Node 22, JDK 17, Android SDK 36, Build Tools 36.0.0,
+Local equivalent: Node 22, JDK 17, Android SDK 36, Build Tools 35.0.0 and 36.0.0,
 NDK 27.1.12297006, CMake 3.22.1. Run:
 
 ```sh

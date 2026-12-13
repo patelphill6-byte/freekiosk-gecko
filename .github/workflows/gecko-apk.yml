@@ -33,7 +33,7 @@ jobs:
       - run: npm run typecheck
       - run: npm test -- --runInBand --silent
       - name: Install Android toolchain
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
+        run: sdkmanager "platforms;android-36" "build-tools;35.0.0" "build-tools;36.0.0" "ndk;27.1.12297006" "cmake;3.22.1"
       - name: Assemble self-contained ARM test APK
         working-directory: android
         run: |
