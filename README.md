@@ -30,6 +30,6 @@ Nur für eigene Tests: `adb install -r app/build/outputs/apk/release/app-release
 
 ## Lizenzen und Herkunft
 
-Das MIT-Copyright des Originals bleibt in [LICENSE](LICENSE). Mozilla GeckoView und andere Bibliotheken behalten ihre eigenen Lizenzen und Hinweise: [Third-party notices](THIRD-PARTY-NOTICES.md), [Veröffentlichungsprüfung](docs/release-license-review.md). Nicht mit RushB, Mozilla oder Amazon verbunden.
+Das MIT-Copyright des Originals bleibt in [LICENSE](LICENSE). Mozilla GeckoView und andere Bibliotheken behalten ihre eigenen Lizenzen und Hinweise: [Third-party notices](THIRD-PARTY-NOTICES.md), [Veröffentlichungsprüfung](docs/release-license-review.md), [exakter Gecko-Quellnachweis](docs/gecko-source-provenance.md). Nicht mit RushB, Mozilla oder Amazon verbunden.
 
 [Originale FreeKiosk-README](UPSTREAM-README.md) (beschreibt Upstream, nicht diesen Fork).

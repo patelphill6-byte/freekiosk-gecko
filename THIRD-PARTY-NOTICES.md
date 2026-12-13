@@ -85,11 +85,15 @@ the sections above describe the original build before GeckoView was added, not t
   Mozilla's other component notices remain intact in the embedded engine's `about:license`
   (`chrome/toolkit/content/global/license.html` in `assets/omni.ja`).
   The fork calls GeckoView from separate code; it does not edit Mozilla's source files.
-  The Mozilla POM identifies [source revision `9fa68de01c402c443a7c85fd9b4d5f6ca3405a07`](https://hg.mozilla.org/releases/mozilla-release/rev/9fa68de01c402c443a7c85fd9b4d5f6ca3405a07).
-  Mozilla also publishes an [exact-version GeckoView sources JAR](https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/162.0.20261204170453/geckoview-162.0.20261204170453-sources.jar)
-  and its [Firefox 162.0 source archive](https://archive.mozilla.org/pub/firefox/releases/162.0/source/).
-  The JAR by itself does not contain all native Gecko source. Verify the complete, matching source
-  is accessible before distributing APKs. Do not remove Mozilla's notices.
+  **Corresponding source (including native Gecko and vendored libraries):**
+  [Browse Mozilla commit `28eab01ab96ba4885f9f693a946bf027b7d15658`](https://github.com/mozilla-firefox/firefox/commit/28eab01ab96ba4885f9f693a946bf027b7d15658)
+  or [download the complete tree from Mozilla's official GitHub repository](https://codeload.github.com/mozilla-firefox/firefox/tar.gz/28eab01ab96ba4885f9f693a946bf027b7d15658).
+  Mozilla's [build record](https://firefox-ci-tc.services.mozilla.com/api/queue/v1/task/EQdaYAemSZq6PFXu24B5WA)
+  maps that Git commit to the Mercurial revision `9fa68de01c402c443a7c85fd9b4d5f6ca3405a07` in the Maven POM.
+  The desktop Firefox 162.0 source tarball has a different revision and is **not** the matching APK source.
+  Gecko's `liblgpllibs.so`, `libmozavcodec.so` and `libmozavutil.so` are shipped as separate shared libraries;
+  consult Mozilla's retained notices, the [LGPL text in this source tree](https://github.com/mozilla-firefox/firefox/blob/28eab01ab96ba4885f9f693a946bf027b7d15658/media/ffvpx/COPYING.LGPLv2.1),
+  and the component-specific terms before redistributing binaries.
 - **GeckoView runtime dependencies:** Kotlin standard library, AndroidX, AndroidX Media3, and SnakeYAML (Apache-2.0) are supplied
   separately via Gradle; see the pinned Mozilla POM and corresponding dependency notices. GeckoView also
   introduces Google Play services FIDO, a Google component, not covered by the MIT or MPL grants.
@@ -109,9 +113,9 @@ them:
 
 | Library | Version | Terms declared in its POM |
 |---|---|---|
-| `com.google.android.gms:play-services-mlkit-barcode-scanning` | 18.3.1 | ML Kit Terms of Service |
+| `com.google.android.gms:play-services-mlkit-barcode-scanning`, `com.google.mlkit:barcode-scanning` | 18.3.1, 17.3.0 | ML Kit Terms of Service |
 | `com.google.mlkit:barcode-scanning-common`, `common`, `vision-common`, `vision-interfaces` | 17.0.0, 18.11.0, 17.3.0, 16.3.0 | ML Kit Terms of Service |
-| `com.google.android.gms:play-services-base`, `play-services-basement`, `play-services-tasks` | 18.5.0, 18.4.0, 18.2.0 | Android Software Development Kit License |
+| `com.google.android.gms:play-services-base`, `play-services-basement`, `play-services-tasks` | 18.7.2, 18.9.0, 18.3.2 in the Gecko fork | Android Software Development Kit License |
 | `com.google.android.odml:image` | 1.0.0-beta1 | Android Software Development Kit License |
 
 Anyone who redistributes FreeKiosk builds is bound by those terms for these libraries: [ML Kit terms](https://developers.google.com/ml-kit/terms),
