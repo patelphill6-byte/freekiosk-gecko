@@ -124,11 +124,11 @@ android {
         unitTests.returnDefaultValues = true
     }
     defaultConfig {
-        applicationId "com.freekiosk.gecko"
+        applicationId "com.freekiosk.gecko.firetest"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 60
-        versionName "2.1.1-beta.4"
+        versionCode 61
+        versionName "2.1.1-beta.5-fire-test"
 
         // Expose self-update flag to both Kotlin (BuildConfig) and JS (via UpdateModule constants)
         buildConfigField "boolean", "ENABLE_SELF_UPDATE", "${enableSelfUpdate}"
@@ -278,7 +278,14 @@ android.sourceSets.main.assets.srcDir(thirdPartyNoticesDir.get().asFile)
 tasks.named('preBuild') { dependsOn(copyThirdPartyNotices) }
 
 dependencies {
-    implementation("org.mozilla.geckoview:geckoview:162.0.20261204170453")
+    def geckoLocal = rootProject.file("../tooling/fire-test/generated")
+    if (!new File(geckoLocal, "geckoview-local-audit.aar").isFile()) {
+        throw new GradleException("Prepare the Fire test GeckoView AAR first (see FIRE-TEST.md)")
+    }
+    implementation(files(new File(geckoLocal, "geckoview-local-audit.aar")))
+    new groovy.json.JsonSlurper().parse(new File(geckoLocal, "mozilla-runtime.json")).each {
+        implementation(it)
+    }
     // The version of react-native is set by the React Native Gradle Plugin
     implementation("com.facebook.react:react-android")
     implementation("androidx.mediarouter:mediarouter:1.8.1")

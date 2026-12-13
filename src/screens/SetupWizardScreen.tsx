@@ -116,6 +116,7 @@ const SetupWizardScreen: React.FC<Props> = ({ navigation }) => {
   // the steps the code already answers; nothing is saved before "Start the kiosk", as usual.
   const [qrConfig, setQrConfig] = useState<SetupQrConfig | null>(null);
   const [scanning, setScanning] = useState(false);
+  const qrSetupEnabled = false; // This Fire build does not include the barcode scanner.
   const [qrError, setQrError] = useState<string | undefined>();
 
   const [url, setUrl] = useState('');
@@ -437,7 +438,7 @@ const SetupWizardScreen: React.FC<Props> = ({ navigation }) => {
         style={styles.gap}
         hasTVPreferredFocus={Platform.isTV}
       />
-      {!Platform.isTV && (
+      {qrSetupEnabled && !Platform.isTV && (
         <SettingsButton
           title={t('setup.welcome.scanQr')}
           icon="qrcode-scan"
@@ -787,7 +788,7 @@ const SetupWizardScreen: React.FC<Props> = ({ navigation }) => {
           {/* key: a new step is a new tree, so what asks for the TV focus (autoFocus, hasTVPreferredFocus) gets it again */}
           <React.Fragment key={step}>{body()}</React.Fragment>
           <QrScannerModal
-            visible={scanning}
+            visible={qrSetupEnabled && scanning}
             onClose={() => setScanning(false)}
             onScanned={onQrScanned}
             hint={t('setup.qr.hint')}

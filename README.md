@@ -1,4 +1,6 @@
-# FreeKiosk Gecko
+# FreeKiosk Gecko Fire-Test
+
+> Quellcode für Beta 5, ohne ML Kit und Play Services. [Build und Lizenzhinweise](FIRE-TEST.md). Hier wird keine APK angeboten.
 
 Ein inoffizieller, mit KI erstellter Fork von [FreeKiosk](https://github.com/RushB-fr/freekiosk), um einem älteren Amazon Fire (ehemals Kindle Fire) als Dashboard im privaten Heimnetz ein zweites Leben zu geben. **Dieser Fork wird nicht gewartet.** Es gibt keinen Support und keine zugesagten Sicherheitsupdates. Nicht für öffentlich erreichbare oder sicherheitskritische Installationen gedacht.
 
@@ -8,8 +10,10 @@ Ein Fire HD 10 läuft im privaten Praxistest bislang ohne beobachtete Fehler, ei
 
 - **GeckoView 162** als Standard für Web-Dashboards und Kacheln. Android WebView bleibt auswählbar; bestimmte Funktionen, etwa lokale Dateien, PDF-/Druckpfade und konfigurierte HTTP-Authentifizierung, nutzen weiterhin WebView. Beide Browser führen getrennte Sitzungen. Gecko ersetzt nicht jede WebView-Sonderfunktion.
 - **Physische Lautstärketasten umbelegbar:** Der sichtbare Kiosk kann Lauter/Leiser als lokalen HTTP(S)-Webhook statt an die Tablet-Lautstärke schicken. Ein Home-Assistant-Ziel ist frei wählbar. Kein Eingriff in die Webseiten nötig. [Einrichtung mit YAML](docs/home-assistant-volume.md).
-- **Parallel installierbar:** Eigene App-ID `com.freekiosk.gecko`. Das originale FreeKiosk und seine Einstellungen bleiben getrennt. Es werden keine Einstellungen oder Device-Owner-Rechte übertragen. FreeKiosk Cloud und der Upstream-In-App-Updater sind in diesem Fork deaktiviert.
+- **Parallel installierbar:** Eigene App-ID `com.freekiosk.gecko.firetest`. Das originale FreeKiosk und seine Einstellungen bleiben getrennt. Es werden keine Einstellungen oder Device-Owner-Rechte übertragen. FreeKiosk Cloud und der Upstream-In-App-Updater sind in diesem Fork deaktiviert.
 - Das Android-Buildsystem ist an GeckoView 162 angepasst. Der Mindeststand bleibt Android 8 (API 26); der Testbuild enthält ARM 32/64 Bit.
+
+Beta 5 wurde auf einem Fire HD 10 erfolgreich im Alltag getestet: flüssige Bedienung, Medienwiedergabe, Dune-Katalog, normales Dimmen und Lautstärketasten. Andere Fire-Modelle sind nicht praktisch bestätigt.
 
 Tipp für schwächere Fire-Tablets: Bei Rucklern zunächst **„Kacheln geladen lassen“** ausschalten.
 
@@ -30,6 +34,6 @@ Nur für eigene Tests: `adb install -r app/build/outputs/apk/release/app-release
 
 ## Lizenzen und Herkunft
 
-Das MIT-Copyright des Originals bleibt in [LICENSE](LICENSE). Mozilla GeckoView und andere Bibliotheken behalten ihre eigenen Lizenzen und Hinweise: [Third-party notices](THIRD-PARTY-NOTICES.md), [Veröffentlichungsprüfung](docs/release-license-review.md), [exakter Gecko-Quellnachweis](docs/gecko-source-provenance.md). Nicht mit RushB, Mozilla oder Amazon verbunden.
+Das MIT-Copyright des Originals bleibt in [LICENSE](LICENSE). Mozilla GeckoView und andere Bibliotheken behalten ihre eigenen Lizenzen und Hinweise: [Third-party notices](THIRD-PARTY-NOTICES.md), [Veröffentlichungsprüfung](docs/release-license-review.md), [exakter Gecko-Quellnachweis](docs/gecko-source-provenance.md), [LGPL-Bibliotheken neu bauen und austauschen](docs/gecko-lgpl-rebuild.md). Nicht mit RushB, Mozilla oder Amazon verbunden.
 
 [Originale FreeKiosk-README](UPSTREAM-README.md) (beschreibt Upstream, nicht diesen Fork).

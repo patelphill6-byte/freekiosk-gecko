@@ -5,6 +5,18 @@ software and assets below, each under its own license. This file lists them, wit
 license texts those licenses ask us to pass on. It describes the app at the time of writing; when a
 dependency is added or removed, update it in the same pull request.
 
+## Fire-Test Beta 5
+
+This build keeps Mozilla's ARM native libraries and embedded Gecko notices unchanged. The Java portion is
+**modified** to preserve the JNI interface while disabling WebAuthn/Passkeys in the Gecko browser. The two
+modified Java files and the AAR preparation scripts are in [tooling/fire-test](tooling/fire-test), under
+[MPL 2.0](https://www.mozilla.org/MPL/2.0/) for the Mozilla-derived files. The corresponding upstream
+native source remains the exact pinned Mozilla archive linked below. This repository includes the modified files as well as a copy of the Mozilla license.
+
+ML Kit and Play Services FIDO are not included in this Fire test. Historical Google components listed
+below refer to the regular fork and upstream. The VisionCamera QR scanner is removed by a source patch;
+its surrounding camera code remains MIT licensed.
+
 ## Files copied into this repository
 
 | Component | Version | Files | License | Copyright |

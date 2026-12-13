@@ -99,3 +99,6 @@ launch.md
 ROADMAP.md
 Features.md
 ISSUE_TRIAGE.md
+
+# Locally assembled Mozilla binary for the Fire test
+/tooling/fire-test/generated/

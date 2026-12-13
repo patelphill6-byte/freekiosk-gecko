@@ -1,6 +1,6 @@
 # Exakter GeckoView-Quellnachweis für die ARM-Beta 4
 
-Stand: 13. Dezember 2026. Diese Nachweise beziehen sich auf FreeKiosk Gecko `2.1.1-beta.4`, nicht pauschal auf alle Builds mit derselben Hauptversion.
+Stand: 13. Dezember 2026. Diese Nachweise beziehen sich auf FreeKiosk Gecko `2.1.1-beta.4`, nicht pauschal auf alle Builds mit derselben Hauptversion. Beta 5 übernimmt dieselben nativen Gecko-Dateien bytegleich, ändert aber den WebAuthn-Java-Teil. Die Google-Abhängigkeiten im folgenden Beta-4-Nachweis sind für Beta 5 historisch. Siehe [Fire-Test-Quellstand](../FIRE-TEST.md) und [LGPL-Austausch](gecko-lgpl-rebuild.md).
 
 ## Passender Mozilla-Quellcode
 

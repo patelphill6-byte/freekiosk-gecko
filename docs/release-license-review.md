@@ -2,6 +2,8 @@
 
 **Ergebnis:** Für den geprüften **Quellstand** wurde kein Lizenzverstoß festgestellt. Für eine öffentliche **APK** wurde keine Freigabe erteilt. Geprüft wurden der Fork-Diff zum gepinnten Upstream, die hinzugekommenen Abhängigkeiten und Build-Werkzeuge, die Lizenzhinweise der ausgelieferten Test-APK und die Publikationspfade. Das ist keine Rechtsberatung, vollständige Neuprüfung sämtlicher Upstream-Dateien oder Freigabe durch die Rechteinhaber.
 
+Die Bestandsaufnahme unten betrifft die ursprüngliche Beta 4. Beta 5 entfernt ML Kit und Play Services und enthält zwei geänderte Mozilla-Java-Dateien in Quellform unter MPL. Die unveränderten nativen Gecko-Dateien und der exakte Quellstand sind belegt. Der Laufzeittest mit neu gebauten LGPL-Dateien steht aus. [Beta 5](../FIRE-TEST.md) · [LGPL-Anleitung](gecko-lgpl-rebuild.md).
+
 | Bestandteil | Befund |
 | --- | --- |
 | FreeKiosk (MIT) | Unverändertes Copyright und vollständiger Text in `LICENSE`. Der Fork wird als inoffiziell gekennzeichnet. Der neue Build-Stand packt auch `assets/LICENSE` zusätzlich zu den Third-Party Notices. |
