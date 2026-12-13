@@ -4,11 +4,11 @@
 
 **Getesteter Beta-5-Quellstand.** App-ID `com.freekiosk.gecko.firetest` statt `com.freekiosk.gecko`. Das originale FreeKiosk und Beta 4 müssen nicht deinstalliert werden. Anmeldung, Startseite und die Webhook-Adresse werden nicht aus einer anderen Installation übernommen. Nicht als Geräteadministrator oder Standard-Launcher einrichten, solange Beta 4 benutzt wird. Nur eine der beiden Apps im Vordergrund testen; keine doppelten Automationen oder Serverports aktivieren.
 
-GeckoView 162 bleibt der Standard. Diese Fassung enthält weder Google Play Services (einschließlich FIDO) noch ML Kit. Einrichtung per QR-Code und Gecko-Passkeys sind deaktiviert. Home Assistant, Music Assistant und Dune benötigen keine Änderungen; die passenden Adressen werden im Test separat von Hand eingetragen.
+GeckoView 162 bleibt der Standard. Diese Fassung enthält weder Google Play Services (einschließlich FIDO) noch ML Kit. Einrichtung per QR-Code und Gecko-Passkeys sind deaktiviert. Home Assistant, Music Assistant und der eigene Medienserver benötigen keine Änderungen; die passenden Adressen werden im Test separat von Hand eingetragen.
 
 ## Auf dem Fire ausprobieren
 
-1. APK installieren und **FreeKiosk Gecko Fire-Test** öffnen. Home-Assistant-Adresse manuell eintragen. Normale Anmeldung, Kacheln und das Scrollen in Music Assistant und Dune testen. **„Kacheln geladen lassen“** zunächst ausgeschaltet lassen.
+1. APK installieren und **FreeKiosk Gecko Fire-Test** öffnen. Home-Assistant-Adresse manuell eintragen. Normale Anmeldung, Kacheln und das Scrollen in Music Assistant und einem Medienserver-Katalog testen. **„Kacheln geladen lassen“** zunächst ausgeschaltet lassen.
 2. Unter **Sicherheit → Lautstärkeregelung → An Webhook senden** die Adresse des eigenen Webhooks eintragen. Als Empfänger genügt eine passende [Home-Assistant-Automation mit Platzhaltern](docs/home-assistant-volume.md). Zuerst **Leiser testen**, dann die physischen Tasten in zwei unterschiedlichen Kacheln prüfen.
 3. Die Test-App schließen und neu starten. Optional FLAC-/Videowiedergabe im Gecko-Kiosk testen. Eine native LGPL-Ersatzbibliothek ist **nicht** Teil dieser Fassung: Sie dient dem ersten Gerätetest des separaten Builds, noch nicht dem Laufzeittest einer neu kompilierten Ersatzbibliothek.
 

@@ -4,7 +4,11 @@
 
 > Quellcode für Beta 5, ohne ML Kit und Play Services. [Build und Lizenzhinweise](FIRE-TEST.md). Installierbare Dateien gehören in die [GitHub-Releases](https://github.com/patelphill6-byte/freekiosk-gecko/releases), nicht in das Git-Repository.
 
-Ein inoffizieller, mit KI erstellter Fork von [FreeKiosk](https://github.com/RushB-fr/freekiosk), um einem älteren Amazon Fire (ehemals Kindle Fire) als Dashboard im privaten Heimnetz ein zweites Leben zu geben. **Dieser Fork wird nicht gewartet.** Es gibt keinen Support und keine zugesagten Sicherheitsupdates. Nicht für öffentlich erreichbare oder sicherheitskritische Installationen gedacht.
+Nicht für jedes ältere Amazon Fire (früher Kindle Fire) ist LineageOS eine Option. Das ältere Android WebView unter Fire OS kann mit modernen Oberflächen wie Music Assistant oder Fluvy Probleme haben. Dieser inoffizielle [FreeKiosk](https://github.com/RushB-fr/freekiosk)-Fork bringt GeckoView mit, ohne Fire OS zu ersetzen. Auf dem getesteten Fire HD 10 funktionierte das Scrollen in Music Assistant mit Gecko. Fluvy war ein Anlass für den Fork, wurde mit diesem Build aber nicht separat getestet.
+
+**Mit KI-Werkzeugen entwickelt.** KI kam bei der Entwicklung zum Einsatz. Dieser Fork fügt FreeKiosk keine KI-Funktionen hinzu.
+
+**Dieser Fork wird nicht gewartet.** Es gibt keinen Support und keine zugesagten Sicherheitsupdates. Nicht für öffentlich erreichbare oder sicherheitskritische Installationen gedacht.
 
 Ein Fire HD 10 läuft im privaten Praxistest bislang ohne beobachtete Fehler, einschließlich der umgelegten Lautstärketasten. Andere Modelle sind nicht praktisch getestet; siehe [Fire-Kompatibilität](docs/fire-compatibility.md).
 
@@ -15,7 +19,7 @@ Ein Fire HD 10 läuft im privaten Praxistest bislang ohne beobachtete Fehler, ei
 - **Parallel installierbar:** Eigene App-ID `com.freekiosk.gecko.firetest`. Das originale FreeKiosk und seine Einstellungen bleiben getrennt. Es werden keine Einstellungen oder Device-Owner-Rechte übertragen. FreeKiosk Cloud und der Upstream-In-App-Updater sind in diesem Fork deaktiviert.
 - Das Android-Buildsystem ist an GeckoView 162 angepasst. Der Mindeststand bleibt Android 8 (API 26); der Testbuild enthält ARM 32/64 Bit.
 
-Beta 5 wurde auf einem Fire HD 10 erfolgreich im Alltag getestet: flüssige Bedienung, Medienwiedergabe, Dune-Katalog, normales Dimmen und Lautstärketasten. Andere Fire-Modelle sind nicht praktisch bestätigt.
+Beta 5 wurde auf einem Fire HD 10 erfolgreich im Alltag getestet: flüssige Bedienung, Medienwiedergabe, Scrollen im lokalen Medienkatalog, normales Dimmen und Lautstärketasten. Plex und Jellyfin sind Beispiele für Medienserver-Kataloge und wurden nicht separat getestet. Andere Fire-Modelle sind nicht praktisch bestätigt.
 
 Tipp für schwächere Fire-Tablets: Bei Rucklern zunächst **„Kacheln geladen lassen“** ausschalten.
 

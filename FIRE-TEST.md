@@ -4,11 +4,11 @@
 
 **Tested Beta 5 source.** The app ID is `com.freekiosk.gecko.firetest` rather than `com.freekiosk.gecko`. You do not need to uninstall original FreeKiosk or Beta 4. Sign-in, start page, and webhook URL are not imported from another installation. Do not set this build as device administrator or as the default launcher while using Beta 4. Test only one of the two apps in the foreground at a time; do not activate duplicate automations or server ports.
 
-GeckoView 162 remains the default. This build includes neither Google Play Services (including FIDO) nor ML Kit. QR-code setup and Gecko passkeys are disabled. Home Assistant, Music Assistant, and Dune do not need to be changed; enter their addresses manually in this separate test app.
+GeckoView 162 remains the default. This build includes neither Google Play Services (including FIDO) nor ML Kit. QR-code setup and Gecko passkeys are disabled. Home Assistant, Music Assistant, and your media server do not need to be changed; enter their addresses manually in this separate test app.
 
 ## Try it on a Fire tablet
 
-1. Install the APK and open **FreeKiosk Gecko Fire-Test**. Enter the Home Assistant address manually. Test ordinary sign-in, tiles, and scrolling in Music Assistant and Dune. Leave **Keep tiles loaded** off to start.
+1. Install the APK and open **FreeKiosk Gecko Fire-Test**. Enter the Home Assistant address manually. Test ordinary sign-in, tiles, and scrolling in Music Assistant and a media server catalog. Leave **Keep tiles loaded** off to start.
 2. Open **Security → Volume Control → Send to webhook** and enter your webhook URL. See the [Home Assistant automation with placeholders](docs/home-assistant-volume.md) for a receiver. Try **Test quieter** first, then test the physical buttons on two different tiles.
 3. Close and reopen the test app. Optionally play FLAC or video in the Gecko kiosk. This build does **not** contain experimental LGPL replacements. Its device test does not establish that newly compiled replacement libraries actually run.
 

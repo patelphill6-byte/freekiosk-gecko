@@ -2,14 +2,16 @@
 
 [Deutsch](#deutsch)
 
-An unofficial, AI-assisted [FreeKiosk](https://github.com/RushB-fr/freekiosk) fork that gives older Amazon Fire tablets a second life as dashboards on a private home network. **This fork is not maintained.** There is no support and no commitment to security updates.
+An unofficial [FreeKiosk](https://github.com/RushB-fr/freekiosk) fork that gives older Amazon Fire tablets a second life as dashboards on a private home network. **This fork is not maintained.** There is no support and no commitment to security updates.
+
+**Built with AI tools.** AI was used during development; this fork does not add any AI features to FreeKiosk.
 
 ## What’s included
 
 - GeckoView `162.0.20261204170453` for dashboards. Android WebView is still available for the relevant views. This build has no ML Kit or Google Play Services; QR setup and Gecko passkeys are disabled.
 - While the kiosk is visible, the physical volume buttons can send a Home Assistant webhook instead of changing the tablet volume. See [the wiki](https://github.com/patelphill6-byte/freekiosk-gecko/wiki) for an example automation with placeholders.
 - Installs alongside original FreeKiosk and Beta 4. Settings and webhook URLs do not transfer. Android cannot install a differently signed APK as an update to an app with the same app ID.
-- Requires Android 8 (API 26) or later, on ARMv7 or ARM64. Tested in everyday use on one Fire HD 10: scrolling, the Dune catalog, audio and video playback, screen dimming, and volume buttons. Other Fire models have not been tested in practice.
+- Requires Android 8 (API 26) or later, on ARMv7 or ARM64. Tested in everyday use on one Fire HD 10: scrolling in Music Assistant and a local media catalog, audio and video playback, screen dimming, and volume buttons. Other Fire models have not been tested in practice.
 
 ## APK verification
 
@@ -41,14 +43,16 @@ The release APK uses Mozilla’s original native libraries, not the experimental
 
 ## Deutsch
 
-Inoffizieller, KI-unterstützter Fork von [FreeKiosk](https://github.com/RushB-fr/freekiosk), um älteren Amazon-Fire-Tablets als Dashboard im eigenen Heimnetz ein zweites Leben zu geben. Dieses Projekt wird nicht gewartet. Es gibt keinen Support und keine zugesagten Sicherheitsupdates.
+Inoffizieller Fork von [FreeKiosk](https://github.com/RushB-fr/freekiosk), um älteren Amazon-Fire-Tablets als Dashboard im eigenen Heimnetz ein zweites Leben zu geben. Dieses Projekt wird nicht gewartet. Es gibt keinen Support und keine zugesagten Sicherheitsupdates.
+
+**Mit KI-Werkzeugen entwickelt.** KI kam bei der Entwicklung zum Einsatz. Dieser Fork fügt FreeKiosk keine KI-Funktionen hinzu.
 
 ### Was drin ist
 
 - GeckoView `162.0.20261204170453` als Browser für Dashboards; Android WebView bleibt für die entsprechenden Ansichten verfügbar. Kein ML Kit und keine Google Play Services. QR-Einrichtung und Gecko-Passkeys sind deaktiviert.
 - Die physischen Lautstärketasten können bei sichtbarer Kiosk-App statt des Tablets z. B. einen Lautsprecher über einen Home-Assistant-Webhook steuern. Die [Wiki-Anleitung](https://github.com/patelphill6-byte/freekiosk-gecko/wiki) zeigt ein YAML-Beispiel mit Platzhaltern.
 - Separat installierbar neben Original-FreeKiosk und Beta 4. Einstellungen und Webhook-Adressen werden nicht übernommen. Ein Update über eine anders signierte APK mit derselben App-ID ist nicht möglich.
-- Android 8 (API 26) oder neuer mit ARMv7 oder ARM64. Auf einem Fire HD 10 erfolgreich getestet: Bedienung, Dune-Katalog, Medien und Audio, Bildschirmdimmen und Lautstärketasten. Andere Fire-Modelle sind nicht praktisch getestet.
+- Android 8 (API 26) oder neuer mit ARMv7 oder ARM64. Auf einem Fire HD 10 erfolgreich getestet: Scrollen in Music Assistant und einem lokalen Medienkatalog, Medien und Audio, Bildschirmdimmen und Lautstärketasten. Andere Fire-Modelle sind nicht praktisch getestet.
 
 ### APK prüfen
 

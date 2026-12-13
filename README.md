@@ -2,7 +2,11 @@
 
 [Deutsch](README.de.md) · [Build and licensing notes](FIRE-TEST.md) · [Releases](https://github.com/patelphill6-byte/freekiosk-gecko/releases)
 
-Beta 5 uses GeckoView without ML Kit or Google Play Services. This is an unofficial, AI-assisted fork of [FreeKiosk](https://github.com/RushB-fr/freekiosk), made to give an older Amazon Fire (formerly Kindle Fire) a second life as a dashboard on a private home network. **This fork is not maintained.** There is no support and no commitment to provide security updates. It is not intended for internet-facing or security-critical installations.
+Some older Amazon Fire tablets (formerly Kindle Fire) are still useful as home dashboards, but LineageOS is not an option on every model. Older versions of Android WebView on Fire OS can struggle with modern web interfaces such as Music Assistant or Fluvy. This unofficial [FreeKiosk](https://github.com/RushB-fr/freekiosk) fork bundles GeckoView so dashboards can use a newer browser engine without replacing Fire OS. On the tested Fire HD 10, switching to Gecko fixed scrolling in Music Assistant. Fluvy helped motivate the fork but was not separately verified on this build.
+
+**Built with AI tools.** AI was used during development; this fork does not add any AI features to FreeKiosk.
+
+**This fork is not maintained.** There is no support and no commitment to provide security updates. It is not intended for internet-facing or security-critical installations.
 
 ## What changed from FreeKiosk?
 
@@ -11,7 +15,7 @@ Beta 5 uses GeckoView without ML Kit or Google Play Services. This is an unoffic
 - **Install alongside the original.** Its separate app ID is `com.freekiosk.gecko.firetest`. The original FreeKiosk and its settings stay separate; no settings or device-owner privileges are transferred. FreeKiosk Cloud and the upstream in-app updater are disabled.
 - The Fire build removes ML Kit and Google Play Services. QR setup and Gecko passkeys are unavailable. The Android build is adapted for GeckoView 162. The minimum is still Android 8 (API 26), and the build contains both 32-bit and 64-bit ARM binaries.
 
-Beta 5 was tested in everyday use on one Fire HD 10: responsive scrolling, media playback, the Dune catalog, normal dimming, and the remapped volume buttons all worked. Other models have not been tested in practice. See [Fire compatibility](docs/fire-compatibility.md).
+Beta 5 was tested in everyday use on one Fire HD 10: scrolling through a local media catalog, media playback, normal dimming, and the remapped volume buttons all worked. Media server catalogs such as Plex or Jellyfin are possible dashboard pages; those two services were not tested separately. Other models have not been tested in practice. See [Fire compatibility](docs/fire-compatibility.md).
 
 If an older tablet stutters, try switching off **Keep tiles loaded** first.
 
