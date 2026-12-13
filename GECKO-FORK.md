@@ -1,2 +1,3 @@
 # FreeKiosk Gecko
-Die Beschreibung des Forks, Änderungen und Build-Anleitung stehen in der [README](README.md).
+
+See the [English README](README.md) for what changed in this fork, or the [German version](README.de.md). The [original FreeKiosk project](https://github.com/RushB-fr/freekiosk) hosts its original description and documentation.

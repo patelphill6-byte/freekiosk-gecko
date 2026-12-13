@@ -4,12 +4,12 @@
 
 Beta 5 uses GeckoView without ML Kit or Google Play Services. This is an unofficial, AI-assisted fork of [FreeKiosk](https://github.com/RushB-fr/freekiosk), made to give an older Amazon Fire (formerly Kindle Fire) a second life as a dashboard on a private home network. **This fork is not maintained.** There is no support and no commitment to provide security updates. It is not intended for internet-facing or security-critical installations.
 
-## What changed?
+## What changed from FreeKiosk?
 
 - **GeckoView 162** is the default for web dashboards and tiles. Android WebView is still available and handles certain features such as local files, PDF and print workflows, and configured HTTP authentication. The two browsers keep separate sessions. Gecko does not replace every WebView-specific feature.
 - **Remap the physical volume buttons.** While the kiosk is visible, Volume Up and Volume Down can call a local HTTP(S) webhook instead of changing the tablet volume. Home Assistant can route the buttons to a device of your choice. No changes to the displayed pages are needed. [Setup with YAML](docs/home-assistant-volume.md).
 - **Install alongside the original.** Its separate app ID is `com.freekiosk.gecko.firetest`. The original FreeKiosk and its settings stay separate; no settings or device-owner privileges are transferred. FreeKiosk Cloud and the upstream in-app updater are disabled.
-- The Android build is adapted for GeckoView 162. The minimum is still Android 8 (API 26), and the build contains both 32-bit and 64-bit ARM binaries.
+- The Fire build removes ML Kit and Google Play Services. QR setup and Gecko passkeys are unavailable. The Android build is adapted for GeckoView 162. The minimum is still Android 8 (API 26), and the build contains both 32-bit and 64-bit ARM binaries.
 
 Beta 5 was tested in everyday use on one Fire HD 10: responsive scrolling, media playback, the Dune catalog, normal dimming, and the remapped volume buttons all worked. Other models have not been tested in practice. See [Fire compatibility](docs/fire-compatibility.md).
 
@@ -35,4 +35,4 @@ For your own testing only: `adb install -r app/build/outputs/apk/release/app-rel
 
 The original MIT copyright notice remains in [LICENSE](LICENSE). Mozilla GeckoView and the other libraries retain their own licenses and notices: [Third-party notices](THIRD-PARTY-NOTICES.md), [release license review](docs/release-license-review.md), [exact Gecko source provenance](docs/gecko-source-provenance.md), and [how to rebuild and replace LGPL libraries](docs/gecko-lgpl-rebuild.md). This project is not affiliated with RushB, Mozilla, or Amazon.
 
-The [original FreeKiosk README](UPSTREAM-README.md) describes upstream, not this fork.
+The [original FreeKiosk README](https://github.com/RushB-fr/freekiosk/tree/8065c68e2330e06f6b312df5b816e4ba89cb33ec#readme) describes upstream, not this fork.
