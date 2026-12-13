@@ -875,6 +875,7 @@ class MainActivity : ReactActivity() {
   }
 
   override fun onPause() {
+    volumeKeyPresses.clear()
     super.onPause()
     cookieFlushHandler.removeCallbacks(cookieFlushRunnable)
     flushCookies()
@@ -1334,7 +1335,33 @@ class MainActivity : ReactActivity() {
   private var remoteBackLastTime = 0L
   private val remoteBackTimeout = 2000L
 
+  private val volumeKeyPresses = VolumeKeyPresses()
+
   override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+    // At Activity level, before Gecko, WebView, or a full-screen player can take the key.
+    // Virtual key injection from FreeKiosk's REST API is not a physical button press.
+    val direction = when (event.keyCode) {
+      KeyEvent.KEYCODE_VOLUME_UP -> VolumeKeyDirection.UP
+      KeyEvent.KEYCODE_VOLUME_DOWN -> VolumeKeyDirection.DOWN
+      else -> null
+    }
+    if (direction != null && (event.deviceId >= 0 || event.scanCode != 0)) {
+      if (event.action == KeyEvent.ACTION_UP && volumeKeyPresses.up(direction)) return true
+      if (event.action == KeyEvent.ACTION_DOWN && volumeKeyPresses.down(
+          direction = direction,
+          repeat = event.repeatCount != 0,
+          active = kioskScreenActive,
+          nowMs = android.os.SystemClock.elapsedRealtime(),
+          getTarget = {
+            if (getAsyncStorageValue("@kiosk_volume_control_mode", "normal") == VolumeKeyWebhooks.MODE) {
+              VolumeKeyWebhooks.parseUrl(getAsyncStorageValue(VolumeKeyWebhooks.URL_KEY, ""))
+            } else null
+          },
+          consumeSettingsShortcut = { consumeVolumeSettingsShortcut(event.keyCode, true) },
+          send = { url, value -> VolumeKeyWebhooks.enqueue(url, value) },
+        )) return true
+    }
+
     if (isTelevision && kioskScreenActive && event.keyCode == KeyEvent.KEYCODE_BACK &&
         event.action == KeyEvent.ACTION_DOWN && event.repeatCount == 0) {
       val now = System.currentTimeMillis()
@@ -1385,21 +1412,9 @@ class MainActivity : ReactActivity() {
   private var volumeUpLastTapTime = 0L
   private val volumeUpTapTimeout = 2000L
 
-  override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-    android.util.Log.d(
-      "MainActivity",
-      "onKeyDown: keyCode=$keyCode, repeatCount=${event?.repeatCount ?: -1}"
-    )
-
+  private fun consumeVolumeSettingsShortcut(keyCode: Int, isInitialPress: Boolean): Boolean {
     val isVolumeUp = keyCode == KeyEvent.KEYCODE_VOLUME_UP
     val isVolumeDown = keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
-
-    if (!isVolumeUp && !isVolumeDown) {
-      return super.onKeyDown(keyCode, event)
-    }
-
-    val isInitialPress = event == null || event.repeatCount == 0
-
     // Preserve the existing five-press Volume Up shortcut.
     if (isVolumeUp && isInitialPress) {
       val volumeUp5TapEnabled =
@@ -1436,6 +1451,24 @@ class MainActivity : ReactActivity() {
     if (isVolumeDown && isInitialPress) {
       volumeUpTapCount = 0
     }
+
+    return false
+  }
+
+  override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
+    android.util.Log.d(
+      "MainActivity",
+      "onKeyDown: keyCode=$keyCode, repeatCount=${event?.repeatCount ?: -1}"
+    )
+
+    val isVolumeUp = keyCode == KeyEvent.KEYCODE_VOLUME_UP
+    val isVolumeDown = keyCode == KeyEvent.KEYCODE_VOLUME_DOWN
+
+    if (!isVolumeUp && !isVolumeDown) {
+      return super.onKeyDown(keyCode, event)
+    }
+
+    if (consumeVolumeSettingsShortcut(keyCode, event == null || event.repeatCount == 0)) return true
 
     // Fall back to normal volume behavior if the policy cannot be read.
     val mode = getAsyncStorageValue(

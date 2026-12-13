@@ -517,7 +517,17 @@
       "volumeLocked": "ロック",
       "volumeMinimum": "最低音量",
       "minimumVolume": "最低音量（%）",
-      "minimumVolumeHint": "音量をこの割合より下げることはできません。"
+      "minimumVolumeHint": "音量をこの割合より下げることはできません。",
+      "volumeWebhook": "Webhook に送信",
+      "webhookLabel": "Webhook アドレス",
+      "webhookHint": "FreeKiosk が前面にあるとき、音量ボタンから音量の上げ下げを送信します。タブレット本体の音量は変わりません。",
+      "webhookInvalid": "ユーザー名やパスワードを含まない HTTP または HTTPS のアドレスを入力してください。",
+      "webhookTestUp": "音量アップをテスト",
+      "webhookTestDown": "音量ダウンをテスト",
+      "webhookStatus": "HTTP {{status}} の応答がありました。対象機器を確認してください。",
+      "webhookUnreachable": "Webhook が応答しませんでした。",
+      "webhookShortcut": "音量アップをすばやく5回押すと、引き続き PIN 画面が表示されます。最初の4回で対象機器の音量が上がることがあります。",
+      "webhookSaveError": "音量ボタンの設定を保存できませんでした。"
     },
     "autoLaunch": {
       "title": "自動起動",

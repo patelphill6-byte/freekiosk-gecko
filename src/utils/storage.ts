@@ -109,6 +109,7 @@ export const KEYS = {
   RETURN_BUTTON_POSITION: '@kiosk_return_button_position', // 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right'
   VOLUME_UP_5TAP_ENABLED: '@kiosk_volume_up_5tap_enabled',
   VOLUME_CONTROL_MODE: '@kiosk_volume_control_mode',
+  VOLUME_KEY_WEBHOOK_URL: '@kiosk_volume_key_webhook_url',
   VOLUME_MINIMUM_PERCENT: '@kiosk_volume_minimum_percent',
   // Blocking Overlays
   BLOCKING_OVERLAYS_ENABLED: '@kiosk_blocking_overlays_enabled',
@@ -686,6 +687,9 @@ export const StorageService = {
         // Return to Settings
         KEYS.RETURN_TAP_COUNT,
         KEYS.VOLUME_UP_5TAP_ENABLED,
+        KEYS.VOLUME_CONTROL_MODE,
+        KEYS.VOLUME_MINIMUM_PERCENT,
+        KEYS.VOLUME_KEY_WEBHOOK_URL,
         // Blocking Overlays
         KEYS.BLOCKING_OVERLAYS_ENABLED,
         KEYS.BLOCKING_OVERLAYS_REGIONS,
@@ -2212,13 +2216,25 @@ export const StorageService = {
     try {
       const value = await AsyncStorage.getItem(KEYS.VOLUME_CONTROL_MODE);
 
-      return ['normal', 'locked', 'minimum'].includes(value || '')
+      return ['normal', 'locked', 'minimum', 'webhook'].includes(value || '')
         ? value!
         : 'normal';
     } catch (error) {
       console.error('Error getting volume control mode:', error);
       return 'normal';
     }
+  },
+
+  getVolumeKeyWebhookUrl: async (): Promise<string> => {
+    return (await AsyncStorage.getItem(KEYS.VOLUME_KEY_WEBHOOK_URL).catch(() => null)) || '';
+  },
+
+  // Keep the address out of config exports: its token grants access to the webhook.
+  saveVolumeKeySettings: async (mode: string, url: string): Promise<void> => {
+    await AsyncStorage.multiSet([
+      [KEYS.VOLUME_CONTROL_MODE, mode],
+      [KEYS.VOLUME_KEY_WEBHOOK_URL, url.trim()],
+    ]);
   },
 
   saveVolumeMinimumPercent: async (value: number): Promise<void> => {
@@ -4248,7 +4264,9 @@ export const StorageService = {
         returnButtonPosition: str(KEYS.RETURN_BUTTON_POSITION, 'bottom-right'),
         overlayButtonVisible: bool(KEYS.OVERLAY_BUTTON_VISIBLE),
         volumeUp5Tap: bool(KEYS.VOLUME_UP_5TAP_ENABLED, true),
-        volumeControlMode: str(KEYS.VOLUME_CONTROL_MODE, 'normal'),
+        volumeControlMode: str(KEYS.VOLUME_CONTROL_MODE) === 'webhook'
+          ? 'normal'
+          : str(KEYS.VOLUME_CONTROL_MODE, 'normal'),
         volumeMinimumPercent: num(KEYS.VOLUME_MINIMUM_PERCENT, 20),
         autoLaunch: bool(KEYS.AUTO_LAUNCH),
         autoRelaunchApp: bool(KEYS.AUTO_RELAUNCH_APP, true),

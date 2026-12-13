@@ -175,6 +175,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
   const [returnButtonPosition, setReturnButtonPosition] = useState<string>('bottom-right');
   const [volumeUp5TapEnabled, setVolumeUp5TapEnabled] = useState<boolean>(true);
   const [volumeControlMode, setVolumeControlMode] = useState<string>('normal');
+  const [volumeKeyWebhookUrl, setVolumeKeyWebhookUrl] = useState('');
   const [volumeMinimumPercent, setVolumeMinimumPercent] = useState<string>('20');
   
   // URL Rotation states
@@ -660,6 +661,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     const savedReturnButtonPosition = await StorageService.getReturnButtonPosition();
     const savedVolumeUp5TapEnabled = await StorageService.getVolumeUp5TapEnabled();
     const savedVolumeControlMode = await StorageService.getVolumeControlMode();
+    const savedVolumeKeyWebhookUrl = await StorageService.getVolumeKeyWebhookUrl();
     const savedVolumeMinimumPercent = await StorageService.getVolumeMinimumPercent();
     
     // URL Rotation settings
@@ -744,6 +746,7 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     setReturnButtonPosition(savedReturnButtonPosition);
     setVolumeUp5TapEnabled(savedVolumeUp5TapEnabled);
     setVolumeControlMode(savedVolumeControlMode);
+    setVolumeKeyWebhookUrl(savedVolumeKeyWebhookUrl);
     setVolumeMinimumPercent(String(savedVolumeMinimumPercent));
     setUrlRotationEnabled(savedUrlRotationEnabled);
     setUrlRotationList(savedUrlRotationList);
@@ -1633,6 +1636,16 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     }
     setPinMaxAttempts(pinMaxAttemptsNumber);
 
+    if (volumeControlMode === 'webhook') {
+      const valid = await AudioControlModule?.isVolumeKeyWebhookUrlValid?.(volumeKeyWebhookUrl)
+        ?.catch(() => false);
+      if (!valid) {
+        setActiveTab('security');
+        Alert.alert(t('screens.settingsMain.error'), t('security.volumeControl.webhookInvalid'));
+        return;
+      }
+    }
+
     // Save all settings
     if (displayMode === 'webview') {
       await StorageService.saveUrl(finalUrl);
@@ -1772,7 +1785,12 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
     await StorageService.saveReturnTapTimeout(isNaN(tapTimeout) ? 1500 : Math.max(500, Math.min(5000, tapTimeout)));
     await StorageService.saveReturnButtonPosition(returnButtonPosition);
     await StorageService.saveVolumeUp5TapEnabled(volumeUp5TapEnabled);
-    await StorageService.saveVolumeControlMode(volumeControlMode);
+    try {
+      await StorageService.saveVolumeKeySettings(volumeControlMode, volumeKeyWebhookUrl);
+    } catch {
+      Alert.alert(t('screens.settingsMain.error'), t('security.volumeControl.webhookSaveError'));
+      return;
+    }
 
     const minimumPercent = parseInt(volumeMinimumPercent, 10);
     await StorageService.saveVolumeMinimumPercent(
@@ -2482,6 +2500,8 @@ const SettingsScreenNew: React.FC<SettingsScreenProps> = ({ navigation, route })
             onVolumeUp5TapEnabledChange={setVolumeUp5TapEnabled}
             volumeControlMode={volumeControlMode}
             onVolumeControlModeChange={setVolumeControlMode}
+            volumeKeyWebhookUrl={volumeKeyWebhookUrl}
+            onVolumeKeyWebhookUrlChange={setVolumeKeyWebhookUrl}
             volumeMinimumPercent={volumeMinimumPercent}
             onVolumeMinimumPercentChange={setVolumeMinimumPercent}
             autoLaunchEnabled={autoLaunchEnabled}

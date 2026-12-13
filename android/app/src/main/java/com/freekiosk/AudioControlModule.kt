@@ -157,6 +157,23 @@ class AudioControlModule(private val reactContext: ReactApplicationContext) :
     // ─── Volume ───────────────────────────────────────────────────────────────
 
     @ReactMethod
+    fun isVolumeKeyWebhookUrlValid(url: String, promise: Promise) {
+        promise.resolve(VolumeKeyWebhooks.parseUrl(url) != null)
+    }
+
+    @ReactMethod
+    fun testVolumeKeyWebhook(url: String, direction: String, promise: Promise) {
+        val target = VolumeKeyWebhooks.parseUrl(url)
+        val key = VolumeKeyDirection.fromWire(direction)
+        if (target == null || key == null) {
+            promise.reject("VOLUME_WEBHOOK_INVALID", "Invalid webhook address or direction.")
+            return
+        }
+        VolumeKeyWebhooks.enqueue(target, key) { status -> promise.resolve(status) }
+    }
+
+
+    @ReactMethod
     fun setVolume(percent: Int, promise: Promise) {
         try {
             val am = audioManager()

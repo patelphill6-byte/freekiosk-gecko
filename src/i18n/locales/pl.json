@@ -517,7 +517,17 @@
       "volumeLocked": "Zablokowany",
       "volumeMinimum": "Minimalna głośność",
       "minimumVolume": "Minimalna głośność (%)",
-      "minimumVolumeHint": "Użytkownicy nie mogą obniżyć głośności poniżej tego poziomu procentowego."
+      "minimumVolumeHint": "Użytkownicy nie mogą obniżyć głośności poniżej tego poziomu procentowego.",
+      "volumeWebhook": "Wyślij do webhooka",
+      "webhookLabel": "Adres webhooka",
+      "webhookHint": "Gdy FreeKiosk jest na pierwszym planie, przyciski fizyczne wysyłają polecenia głośniej lub ciszej. Głośność tabletu nie zmienia się.",
+      "webhookInvalid": "Wpisz adres HTTP lub HTTPS bez nazwy użytkownika i hasła.",
+      "webhookTestUp": "Testuj głośniej",
+      "webhookTestDown": "Testuj ciszej",
+      "webhookStatus": "Punkt końcowy odpowiedział kodem HTTP {{status}}. Sprawdź urządzenie docelowe.",
+      "webhookUnreachable": "Webhook nie odpowiedział.",
+      "webhookShortcut": "Pięć szybkich naciśnięć przycisku głośniej nadal otwiera ekran PIN. Pierwsze cztery mogą zwiększyć głośność urządzenia docelowego.",
+      "webhookSaveError": "Nie udało się zapisać ustawień przycisków głośności."
     },
     "autoLaunch": {
       "title": "Autouruchamianie",

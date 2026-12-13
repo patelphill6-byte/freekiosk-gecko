@@ -517,7 +517,17 @@
       "volumeLocked": "Gesperrt",
       "volumeMinimum": "Mindestlautstärke",
       "minimumVolume": "Mindestlautstärke (%)",
-      "minimumVolumeHint": "Nutzer können die Lautstärke nicht unter diesen Prozentsatz senken."
+      "minimumVolumeHint": "Nutzer können die Lautstärke nicht unter diesen Prozentsatz senken.",
+      "volumeWebhook": "An Webhook senden",
+      "webhookLabel": "Webhook-Adresse",
+      "webhookHint": "Wenn FreeKiosk im Vordergrund ist, senden die Hardwaretasten Lauter oder Leiser. Die Tablet-Lautstärke bleibt gleich.",
+      "webhookInvalid": "Gib eine HTTP- oder HTTPS-Adresse ohne Benutzernamen oder Passwort ein.",
+      "webhookTestUp": "Lauter testen",
+      "webhookTestDown": "Leiser testen",
+      "webhookStatus": "Der Endpunkt meldet HTTP {{status}}. Prüfe, ob das Ziel reagiert.",
+      "webhookUnreachable": "Der Webhook hat nicht geantwortet.",
+      "webhookShortcut": "Fünf schnelle Lauter-Drücke öffnen weiterhin den PIN-Bildschirm. Die ersten vier können das Ziel lauter stellen.",
+      "webhookSaveError": "Die Einstellungen für die Lautstärketasten konnten nicht gespeichert werden."
     },
     "autoLaunch": {
       "title": "Autostart",

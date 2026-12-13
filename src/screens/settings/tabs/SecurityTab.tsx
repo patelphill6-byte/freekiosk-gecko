@@ -3,8 +3,8 @@
  * Lock mode, Auto-launch, External app behavior
  */
 
-import React from 'react';
-import { View, Text, StyleSheet, Linking, Platform } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, Linking, Platform, Alert, NativeModules } from 'react-native';
 import {
   SettingsSection,
   SettingsSwitch,
@@ -69,6 +69,8 @@ interface SecurityTabProps {
   onVolumeUp5TapEnabledChange: (value: boolean) => void;
   volumeControlMode: string;
   onVolumeControlModeChange: (value: string) => void;
+  volumeKeyWebhookUrl: string;
+  onVolumeKeyWebhookUrlChange: (value: string) => void;
   volumeMinimumPercent: string;
   onVolumeMinimumPercentChange: (value: string) => void;
   
@@ -159,6 +161,8 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
   onVolumeUp5TapEnabledChange,
   volumeControlMode,
   onVolumeControlModeChange,
+  volumeKeyWebhookUrl,
+  onVolumeKeyWebhookUrlChange,
   volumeMinimumPercent,
   onVolumeMinimumPercentChange,
   autoLaunchEnabled,
@@ -201,6 +205,28 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
   lockscreenRotationLockAvailable,
 }) => {
   const { t } = useTranslation();
+  const [testingWebhook, setTestingWebhook] = useState(false);
+
+  const testWebhook = async (direction: 'up' | 'down') => {
+    if (testingWebhook) return;
+    setTestingWebhook(true);
+    try {
+      const audio = NativeModules.AudioControlModule;
+      if (!await audio?.isVolumeKeyWebhookUrlValid?.(volumeKeyWebhookUrl)) {
+        Alert.alert(t('security.volumeControl.webhookLabel'), t('security.volumeControl.webhookInvalid'));
+        return;
+      }
+      const status = await audio.testVolumeKeyWebhook(volumeKeyWebhookUrl, direction);
+      Alert.alert(
+        t('security.volumeControl.webhookLabel'),
+        status ? t('security.volumeControl.webhookStatus', { status }) : t('security.volumeControl.webhookUnreachable'),
+      );
+    } catch {
+      Alert.alert(t('security.volumeControl.webhookLabel'), t('security.volumeControl.webhookUnreachable'));
+    } finally {
+      setTestingWebhook(false);
+    }
+  };
   // The corner sequence is detected over FreeKiosk's own screen only: over an external app
   // the overlay counts N taps instead
   const cornerAvailable = displayMode !== 'external_app';
@@ -543,10 +569,42 @@ const SecurityTab: React.FC<SecurityTabProps> = ({
               { value: 'normal', label: t('security.volumeControl.volumeNormal') },
               { value: 'locked', label: t('security.volumeControl.volumeLocked') },
               { value: 'minimum', label: t('security.volumeControl.volumeMinimum') },
+              { value: 'webhook', label: t('security.volumeControl.volumeWebhook') },
             ]}
             value={volumeControlMode}
             onValueChange={onVolumeControlModeChange}
           />
+
+          {volumeControlMode === 'webhook' && (
+            <>
+              <SettingsInput
+                label={t('security.volumeControl.webhookLabel')}
+                hint={t('security.volumeControl.webhookHint')}
+                value={volumeKeyWebhookUrl}
+                onChangeText={onVolumeKeyWebhookUrlChange}
+                keyboardType="url"
+                placeholder="http://homeassistant.local:8123/api/webhook/…"
+                maxLength={2048}
+              />
+              <SettingsButton
+                title={t('security.volumeControl.webhookTestUp')}
+                variant="outline"
+                disabled={testingWebhook || !volumeKeyWebhookUrl.trim()}
+                onPress={() => { void testWebhook('up'); }}
+              />
+              <SettingsButton
+                title={t('security.volumeControl.webhookTestDown')}
+                variant="outline"
+                disabled={testingWebhook || !volumeKeyWebhookUrl.trim()}
+                onPress={() => { void testWebhook('down'); }}
+              />
+              {volumeUp5TapEnabled && (
+                <SettingsInfoBox variant="info">
+                  <Text style={styles.infoText}>{t('security.volumeControl.webhookShortcut')}</Text>
+                </SettingsInfoBox>
+              )}
+            </>
+          )}
 
           {volumeControlMode === 'minimum' && (
             <SettingsInput

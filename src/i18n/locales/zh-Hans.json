@@ -517,7 +517,17 @@
       "volumeLocked": "锁定",
       "volumeMinimum": "最低音量",
       "minimumVolume": "最低音量（%）",
-      "minimumVolumeHint": "用户无法将音量降低到此百分比以下。"
+      "minimumVolumeHint": "用户无法将音量降低到此百分比以下。",
+      "volumeWebhook": "发送到 Webhook",
+      "webhookLabel": "Webhook 地址",
+      "webhookHint": "FreeKiosk 在前台时，实体按键会发送调高或调低指令。平板电脑的音量保持不变。",
+      "webhookInvalid": "请输入不含用户名或密码的 HTTP 或 HTTPS 地址。",
+      "webhookTestUp": "测试调高",
+      "webhookTestDown": "测试调低",
+      "webhookStatus": "端点返回 HTTP {{status}}。请检查目标设备。",
+      "webhookUnreachable": "Webhook 未响应。",
+      "webhookShortcut": "快速按五次音量加键仍会打开 PIN 页面，前四次可能会提高目标设备的音量。",
+      "webhookSaveError": "无法保存音量按键设置。"
     },
     "autoLaunch": {
       "title": "自动启动",

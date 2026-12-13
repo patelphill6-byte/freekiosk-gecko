@@ -55,6 +55,25 @@ Auth, kiosk printing and local files continue to use Android WebView. Gecko and
 Android WebView keep separate browser profiles. The upstream cloud service and
 in-app updater are disabled in this fork.
 
+### Physical volume buttons
+
+In **Security → Volume Control**, choose **Send to webhook** and enter a local
+HTTP(S) URL. When the Android activity receives a physical volume key while
+FreeKiosk displays its own content, it sends a POST with
+`Content-Type: application/json` and `{"direction":"up"}` or
+`{"direction":"down"}`. It does not change the tablet's volume for that press.
+This works across Gecko, Android WebView and the built-in player, not in external
+apps or with keys that Android handles without delivering them to FreeKiosk.
+Normal, locked and minimum modes still work as before. Use the test buttons before
+saving, and treat a private webhook address like a password; it is not exported.
+Requests do not follow redirects or auto-retry.
+
+The existing five-press Volume Up shortcut still opens the PIN screen if enabled;
+the first four presses can change the remote volume. Use your normal touch
+gesture to enter settings without raising the target volume. For Home Assistant,
+use a POST-only local webhook and map `trigger.json.direction` to the chosen
+`media_player.volume_up` and `media_player.volume_down` actions.
+
 GeckoView is compiled code from Mozilla under the [Mozilla Public License 2.0](https://www.mozilla.org/MPL/2.0/).
 This build pins the stable Mozilla artifact
 [GeckoView 162.0.20261204170453](https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview/162.0.20261204170453/).

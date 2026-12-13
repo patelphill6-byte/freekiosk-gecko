@@ -127,8 +127,8 @@ android {
         applicationId "com.freekiosk.gecko"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 59
-        versionName "2.1.1-beta.3"
+        versionCode 60
+        versionName "2.1.1-beta.4"
 
         // Expose self-update flag to both Kotlin (BuildConfig) and JS (via UpdateModule constants)
         buildConfigField "boolean", "ENABLE_SELF_UPDATE", "${enableSelfUpdate}"

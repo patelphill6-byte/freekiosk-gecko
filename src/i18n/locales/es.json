@@ -517,7 +517,17 @@
       "volumeLocked": "Bloqueado",
       "volumeMinimum": "Volumen mínimo",
       "minimumVolume": "Volumen mínimo (%)",
-      "minimumVolumeHint": "Los usuarios no pueden bajar el volumen por debajo de este porcentaje."
+      "minimumVolumeHint": "Los usuarios no pueden bajar el volumen por debajo de este porcentaje.",
+      "volumeWebhook": "Enviar a un webhook",
+      "webhookLabel": "Dirección del webhook",
+      "webhookHint": "Con FreeKiosk en primer plano, los botones físicos envían subir o bajar. El volumen de la tableta no cambia.",
+      "webhookInvalid": "Introduce una dirección HTTP o HTTPS sin usuario ni contraseña.",
+      "webhookTestUp": "Probar subir",
+      "webhookTestDown": "Probar bajar",
+      "webhookStatus": "El punto de conexión respondió con HTTP {{status}}. Comprueba el dispositivo de destino.",
+      "webhookUnreachable": "El webhook no respondió.",
+      "webhookShortcut": "Cinco pulsaciones rápidas de subir volumen siguen abriendo la pantalla del PIN. Las cuatro primeras pueden subir el volumen del destino.",
+      "webhookSaveError": "No se pudieron guardar los ajustes de los botones de volumen."
     },
     "autoLaunch": {
       "title": "Inicio automático",

@@ -517,7 +517,17 @@
       "volumeLocked": "Vergrendeld",
       "volumeMinimum": "Minimumvolume",
       "minimumVolume": "Minimumvolume (%)",
-      "minimumVolumeHint": "Gebruikers kunnen het volume niet onder dit percentage verlagen."
+      "minimumVolumeHint": "Gebruikers kunnen het volume niet onder dit percentage verlagen.",
+      "volumeWebhook": "Naar webhook sturen",
+      "webhookLabel": "Webhookadres",
+      "webhookHint": "Wanneer FreeKiosk op de voorgrond staat, sturen de hardwareknoppen harder of zachter. Het tabletvolume blijft gelijk.",
+      "webhookInvalid": "Voer een HTTP- of HTTPS-adres in zonder gebruikersnaam of wachtwoord.",
+      "webhookTestUp": "Harder testen",
+      "webhookTestDown": "Zachter testen",
+      "webhookStatus": "Het eindpunt antwoordde met HTTP {{status}}. Controleer het doelapparaat.",
+      "webhookUnreachable": "De webhook reageerde niet.",
+      "webhookShortcut": "Vijf keer snel op harder drukken opent nog steeds het pincodescherm. De eerste vier drukken kunnen het doelapparaat harder zetten.",
+      "webhookSaveError": "De instellingen voor de volumeknoppen konden niet worden opgeslagen."
     },
     "autoLaunch": {
       "title": "Automatisch starten",
